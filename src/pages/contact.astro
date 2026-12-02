@@ -1,0 +1,98 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ContactIcon from '../components/ContactIcon.astro';
+import { getPage } from '../data/content.js';
+
+const contact = await getPage('contact');
+---
+
+<Base title="Contact" description={contact.text}>
+  <div class="contact">
+    <div class="contact-text">
+      <h1 class="heading">{contact.heading}</h1>
+      <p>{contact.text}</p>
+      <ul>
+        {
+          contact.links.map((item) => (
+            <li>
+              <a href={item.link} rel={item.link.startsWith('http') ? 'noopener' : undefined}>
+                <ContactIcon name={item.icon} />
+                <span>{item.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    {
+      contact.photo && (
+        <Image src={contact.photo} width={1280} widths={[640, 1280]} sizes="(min-width: 52rem) 48vw, 100vw" quality={80} alt="" />
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  /* The contact page keeps its dark panel on both themes. */
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+    padding-block: clamp(1.25rem, 2.4vw, 2.25rem);
+    background: var(--band-dark);
+    color: var(--on-dark);
+  }
+
+  .contact-text {
+    padding: clamp(2rem, 12vw, 11rem) var(--gutter) 2rem;
+  }
+
+  .contact-text p {
+    max-width: 30rem;
+    margin-top: clamp(2rem, 6vw, 5.5rem);
+    font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+  }
+
+  ul {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    text-decoration: none;
+  }
+
+  a span {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 0.2s;
+  }
+
+  a:hover span {
+    text-decoration-color: var(--accent);
+  }
+
+  .contact :global(img) {
+    width: 100%;
+    height: 100%;
+    max-height: 62rem;
+    object-fit: cover;
+  }
+
+  @media (max-width: 52rem) {
+    .contact {
+      grid-template-columns: 1fr;
+      padding-bottom: 0;
+    }
+
+    .contact-text {
+      padding-top: 2.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Film from '../components/Film.astro';
+import { getPage } from '../data/content.js';
+
+const videography = await getPage('videography');
+---
+
+<Base title="Videography" description={videography.intro}>
+  <div class="page videos">
+    <h1 class="heading">{videography.heading}</h1>
+    <p class="videos-intro">{videography.intro}</p>
+    <div class="videos-grid">
+      {videography.films.map((film) => <Film film={film} />)}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .videos {
+    padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(3rem, 7vw, 6rem);
+    background: var(--band-gray);
+    text-align: center;
+  }
+
+  .videos-intro {
+    max-width: 44rem;
+    margin: 1rem auto clamp(2rem, 5vw, 4rem);
+    font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+  }
+
+  .videos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.5rem, 2.5vw, 2rem) clamp(0.75rem, 1.5vw, 1.4rem);
+    text-align: left;
+  }
+
+  @media (max-width: 44rem) {
+    .videos-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

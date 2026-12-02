@@ -1,6 +1,6 @@
 # moipk media website
 
-The website of moipk media, a photography and film studio in Alexandroupolis, Greece. It is a static site built with [Astro](https://astro.build) and published by GitHub Pages: a home page (logo animation, photography categories, films, about, contact) and one gallery page per photography category.
+The website of moipk media, a photography and visual content studio in Alexandroupolis, Greece. It is a static site built with [Astro](https://astro.build) and published by GitHub Pages. Its pages follow the studio's earlier Wix site: Home, Photography (with one gallery page per category), Videography, About and Contact.
 
 ## Change the content
 
@@ -10,11 +10,12 @@ The editor is [Sveltia CMS](https://sveltiacms.app). It writes the files in `con
 
 | File | Holds |
 | --- | --- |
-| `content/categories/<category>/index.yml` | Title, description and the ordered photo list of one category; the photos sit in the same folder |
-| `content/pages/home/index.yml` | The line under the name, the statement, the photos under the logo |
-| `content/pages/films/index.yml` | The films: link, title, still image |
+| `content/categories/<category>/index.yml` | Title, description, cover photo and the ordered photo list of one category; the photos sit in the same folder |
+| `content/pages/home/index.yml` | The line under the name, the three photos, the headings and texts of the home page |
+| `content/pages/photography/index.yml` | The heading and text above the categories |
+| `content/pages/videography/index.yml` | The videos: link, title, still image |
 | `content/pages/about/index.yml` | The About text and photos |
-| `content/pages/contact/index.yml` | The contact heading and links |
+| `content/pages/contact/index.yml` | The contact heading, text, photo and links |
 
 The fields of each file are declared twice and must stay in step: for the site in `src/content.config.ts`, and for the editor in `public/admin/config.yml`.
 
@@ -51,8 +52,8 @@ In Chrome or Edge, `http://localhost:4321/admin/` also edits the local files: ch
 
 ## Change the logo
 
-Replace `src/assets/logo/emblem-source.svg` and run `npm run logo`. The script writes the files the site uses: `emblem.svg`, `eye.svg` and `mark.png` in the same folder, and the browser icons in `public/`. It expects the groups `cells`, `lines`, `eye` and `stars` and the elements `moon`, `catchlight` and `ring` that the current logo has.
+Replace `src/assets/logo/emblem-source.svg` and run `npm run logo`. The script writes the images the site uses: `mark.png` in the same folder (the logo in the header) and the browser icons in `public/`.
 
 ## Addresses of the previous Wix site
 
-`astro.config.mjs` redirects the addresses the Wix site used (`/portfolio`, `/videography` and the gallery pages) to the matching places on this site.
+`/videography`, `/about` and `/contact` are the same addresses as on the Wix site. `astro.config.mjs` redirects the ones that differ (`/portfolio` and the gallery pages) to the matching pages here.

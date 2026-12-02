@@ -1,35 +1,49 @@
-@import '@fontsource-variable/commissioner/flar.css';
+@import '@fontsource-variable/cormorant-garamond/wght.css';
+@import '@fontsource/cutive/latin-400.css';
 
 :root {
-  --bg: #efeeea;
-  --surface: #e4e3de;
-  --ink: #18191b;
-  --muted: #5f6064;
-  --line: #d0cfc9;
+  --bg: #f9f8f6;
+  --ink: #1a1a1a;
+  --muted: #4d4d4d;
+  --line: #1a1a1a;
   --accent: #f2660f;
+  /* Soft tinted bands behind whole sections. */
+  --band-stone: #e1ded8;
+  --band-sage: #dadfd4;
+  --band-rose: #eadbd8;
+  --band-gray: #edecea;
+  --band-dark: #2d2d2d;
+  --on-dark: #f9f8f6;
 
-  --font: 'Commissioner Variable', system-ui, sans-serif;
+  --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-heading: 'Cormorant Garamond Variable', Georgia, serif;
+  /* The name on the first screen; Apple devices have American Typewriter, others load Cutive. */
+  --font-name: 'American Typewriter', Cutive, 'Courier New', serif;
+
   --text-small: 0.875rem;
   --text-body: 1.0625rem;
-  --text-lead: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
-  --text-heading: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);
-  --text-display: clamp(2.75rem, 1.4rem + 6vw, 6.5rem);
+  --text-card: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-heading: clamp(2.25rem, 1.4rem + 3.2vw, 4rem);
+  --text-title: clamp(2.75rem, 1.4rem + 5.4vw, 5.75rem);
 
-  --gutter: clamp(1.125rem, 4vw, 3.5rem);
-  --page-width: 90rem;
-  --header-height: 4.25rem;
-  --section-gap: clamp(5rem, 12vw, 10rem);
+  --gutter: clamp(1.125rem, 2.6vw, 2.5rem);
+  --header-height: 4.5rem;
+  --section-space: clamp(3rem, 7vw, 6rem);
 
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
   --bg: #1f2023;
-  --surface: #2a2b2f;
   --ink: #edebe6;
-  --muted: #a3a4a8;
-  --line: #3b3c41;
+  --muted: #b3b3b0;
+  --line: #55565a;
   --accent: #ff7a1a;
+  --band-stone: #292a2e;
+  --band-sage: #262b28;
+  --band-rose: #2e292a;
+  --band-gray: #26272a;
+  --band-dark: #151618;
 
   color-scheme: dark;
 }
@@ -41,7 +55,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: var(--header-height);
   -webkit-text-size-adjust: 100%;
 }
@@ -50,10 +63,9 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font);
+  font-family: var(--font-body);
   font-size: var(--text-body);
-  font-variation-settings: 'FLAR' 0;
-  line-height: 1.55;
+  line-height: 1.5;
   transition:
     background-color 0.3s,
     color 0.3s;
@@ -75,10 +87,10 @@ ul {
 h1,
 h2,
 h3 {
-  font-variation-settings: 'FLAR' 100;
-  font-weight: 350;
+  font-family: var(--font-heading);
+  font-weight: 400;
   line-height: 1.05;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
@@ -90,14 +102,6 @@ img {
 
 a {
   color: inherit;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.3em;
-  transition: text-decoration-color 0.2s;
-}
-
-a:hover {
-  text-decoration-color: var(--accent);
 }
 
 button {
@@ -112,27 +116,43 @@ button {
 
 ::selection {
   background: var(--accent);
-  color: #18191b;
+  color: #1a1a1a;
 }
 
 .page {
-  width: min(100%, var(--page-width));
-  margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
-.section {
-  padding-top: var(--section-gap);
+.title {
+  font-size: var(--text-title);
 }
 
-.section-heading {
+.heading {
   font-size: var(--text-heading);
 }
 
-.section-intro {
-  max-width: 34rem;
-  margin-top: 1rem;
-  color: var(--muted);
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.button-outline {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a1a1a;
 }
 
 .visually-hidden {
@@ -144,18 +164,7 @@ button {
   white-space: nowrap;
 }
 
-/* Moving between pages: elements that share a view-transition-name grow from one page into the next. */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {

@@ -1,7 +1,8 @@
 heading: "Let's create something visual."
-text: "Open to projects, collaborations and creative ideas."
+text: "Open to projects, collaborations and creative ideas. Get in touch to discuss your next project."
+photo: "CONTACT-1.jpg"
 links:
-  - label: "Email"
+  - label: "Get In Touch"
     icon: email
     link: "mailto:moikostantinos@gmail.com?subject=Website"
   - label: "Instagram"

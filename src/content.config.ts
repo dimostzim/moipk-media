@@ -13,24 +13,42 @@ const categories = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      summary: z.string(),
+      description: z.string(),
       // Written by the editor when categories are dragged into order; a new category has none yet.
       order: z.number().optional(),
       hidden: z.boolean().default(false),
-      home_photos: z.array(image()).max(4).optional(),
-      photos: z.array(image()),
+      cover: image().optional(),
+      photos: z.array(image()).min(1),
     }),
 });
 
 const home = defineCollection({
   loader: page('home'),
-  schema: ({ image }) => z.object({ tagline: z.string(), statement: z.string(), photos: z.array(image()).min(1).max(3) }),
-});
-
-const films = defineCollection({
-  loader: page('films'),
   schema: ({ image }) =>
     z.object({
+      tagline: z.string(),
+      hero_photo: image(),
+      intro_heading: z.string(),
+      intro_text: z.string(),
+      intro_photo: image(),
+      portfolio_label: z.string(),
+      narrative_heading: z.string(),
+      narrative_text: z.string(),
+      narrative_photo: image(),
+      closing_heading: z.string(),
+    }),
+});
+
+const photography = defineCollection({
+  loader: page('photography'),
+  schema: z.object({ heading: z.string(), text: z.string() }),
+});
+
+const videography = defineCollection({
+  loader: page('videography'),
+  schema: ({ image }) =>
+    z.object({
+      heading: z.string(),
       intro: z.string(),
       films: z.array(z.object({ link: z.string(), title: z.string(), credit: z.string().optional(), thumbnail: image() })),
     }),
@@ -38,16 +56,18 @@ const films = defineCollection({
 
 const about = defineCollection({
   loader: page('about'),
-  schema: ({ image }) => z.object({ text: z.string(), photos: z.array(image()).max(3) }),
+  schema: ({ image }) => z.object({ heading: z.string(), text: z.string(), photos: z.array(image()).max(3) }),
 });
 
 const contact = defineCollection({
   loader: page('contact'),
-  schema: z.object({
-    heading: z.string(),
-    text: z.string(),
-    links: z.array(z.object({ label: z.string(), icon: z.enum(['email', 'instagram', 'facebook']), link: z.string() })),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      heading: z.string(),
+      text: z.string(),
+      photo: image().optional(),
+      links: z.array(z.object({ label: z.string(), icon: z.enum(['email', 'instagram', 'facebook']), link: z.string() })),
+    }),
 });
 
-export const collections = { categories, home, films, about, contact };
+export const collections = { categories, home, photography, videography, about, contact };

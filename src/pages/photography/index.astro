@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import CategoryCard from '../../components/CategoryCard.astro';
+import { getCategories, getPage } from '../../data/content.js';
+
+const categories = await getCategories();
+const photography = await getPage('photography');
+---
+
+<Base title="Photography" description={photography.text}>
+  <div class="page portfolio">
+    <h1 class="title">{photography.heading}</h1>
+    <p class="portfolio-text">{photography.text}</p>
+    <ul class="portfolio-cards">
+      {
+        categories.map((category) => (
+          <li>
+            <CategoryCard category={category} sizes="(min-width: 60rem) 32vw, (min-width: 36rem) 48vw, 94vw" showDescription />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .portfolio {
+    padding-top: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .portfolio-text {
+    max-width: 44rem;
+    margin-block: clamp(1.5rem, 3vw, 3rem) clamp(2rem, 4vw, 3.5rem);
+  }
+
+  /* Three covers to a row: five categories sit three above and two below. */
+  .portfolio-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(2.5rem, 5vw, 4rem) clamp(0.75rem, 1.2vw, 1.25rem);
+    padding-bottom: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  @media (max-width: 60rem) {
+    .portfolio-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .portfolio-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -15,7 +15,7 @@ collections:
   - name: categories
     label: Photography
     label_singular: Category
-    description: One page of photos per category. Drag the categories to set their order on the home page.
+    description: One page of photos per category. Drag the categories to set their order.
     folder: content/categories
     path: '{{slug}}/index'
     extension: yml
@@ -23,54 +23,60 @@ collections:
     summary: '{{title}}'
     fields:
       - { name: title, label: Title, widget: string }
-      - { name: summary, label: Short description, widget: string, hint: 'One sentence, shown under the title.' }
+      - { name: description, label: Description, widget: text }
       - name: hidden
         label: Hide this category from the website
         widget: boolean
         default: false
       - name: photos
         label: Photos
-        hint: The website shows the photos in this order. Drag a photo to move it.
+        hint: The website shows the photos in this order. Drag a photo to move it. The first photo is shown large.
         widget: image
         multiple: true
         accept: image/jpeg, image/png, image/webp
-      - name: home_photos
-        label: Photos on the home page
-        hint: Up to four photos shown next to this category on the home page. Leave empty and the website picks four from across the list.
+      - name: cover
+        label: Cover photo
+        hint: The one photo that stands for this category on the home page and the Photography page. Leave empty to use the first photo of the list.
         widget: image
-        multiple: true
-        max: 4
         required: false
         accept: image/jpeg, image/png, image/webp
 
   - name: pages
-    label: Home page
-    description: The text, films and contact links of the home page.
+    label: Pages
+    description: The texts and photos of each page.
     files:
       - name: home
-        label: Top of the page
+        label: Home
         file: content/pages/home/index.yml
         fields:
           - { name: tagline, label: Line under the name, widget: string }
-          - { name: statement, label: Statement, widget: text, hint: One or two sentences shown after the logo animation. }
-          - name: photos
-            label: Photos under the logo
-            hint: One to three photos. The first is shown large.
-            widget: image
-            multiple: true
-            min: 1
-            max: 3
-            accept: image/jpeg, image/png, image/webp
+          - { name: hero_photo, label: First photo, widget: image, hint: 'Fills the first screen, behind the name.', accept: 'image/jpeg, image/png, image/webp' }
+          - { name: intro_heading, label: First heading, widget: string }
+          - { name: intro_text, label: First text, widget: text }
+          - { name: intro_photo, label: Second photo, widget: image, accept: 'image/jpeg, image/png, image/webp' }
+          - { name: portfolio_label, label: Heading above the categories, widget: string }
+          - { name: narrative_heading, label: Second heading, widget: string }
+          - { name: narrative_text, label: Second text, widget: text }
+          - { name: narrative_photo, label: Third photo, widget: image, hint: Shown beside the second text., accept: 'image/jpeg, image/png, image/webp' }
+          - { name: closing_heading, label: Last heading, widget: string }
 
-      - name: films
-        label: Films
-        file: content/pages/films/index.yml
+      - name: photography
+        label: Photography
+        file: content/pages/photography/index.yml
         fields:
-          - { name: intro, label: Introduction, widget: string }
+          - { name: heading, label: Heading, widget: string }
+          - { name: text, label: Text, widget: text, hint: Also shown above the categories on the home page. }
+
+      - name: videography
+        label: Videography
+        file: content/pages/videography/index.yml
+        fields:
+          - { name: heading, label: Heading, widget: string }
+          - { name: intro, label: Text, widget: string }
           - name: films
-            label: Films
-            label_singular: Film
-            hint: The first film is shown large. Drag a film to move it.
+            label: Videos
+            label_singular: Video
+            hint: Drag a video to move it.
             widget: list
             summary: '{{title}}'
             thumbnail: thumbnail
@@ -93,10 +99,11 @@ collections:
         label: About
         file: content/pages/about/index.yml
         fields:
+          - { name: heading, label: Heading, widget: string }
           - { name: text, label: Text, widget: text, hint: Leave an empty line between paragraphs. }
           - name: photos
             label: Photos
-            hint: Up to three photos.
+            hint: Up to three photos. The first is shown large.
             widget: image
             multiple: true
             max: 3
@@ -107,7 +114,8 @@ collections:
         file: content/pages/contact/index.yml
         fields:
           - { name: heading, label: Heading, widget: string }
-          - { name: text, label: Text, widget: string }
+          - { name: text, label: Text, widget: text }
+          - { name: photo, label: Photo, widget: image, required: false, accept: 'image/jpeg, image/png, image/webp' }
           - name: links
             label: Links
             label_singular: Link

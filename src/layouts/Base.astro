@@ -5,7 +5,7 @@ import { site } from '../data/site.js';
 import { toUrl } from '../data/urls.js';
 
 const { title, description = site.description } = Astro.props;
-const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | Photography and films`;
+const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | Photography, film and visual storytelling`;
 ---
 
 <!doctype html>
@@ -32,8 +32,8 @@ const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | Photograph
     <main id="main">
       <slot />
     </main>
-    <footer class="page site-footer">
-      <p>© {new Date().getFullYear()} {site.name}</p>
+    <footer class="site-footer">
+      <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
     </footer>
   </body>
 </html>
@@ -55,10 +55,10 @@ const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | Photograph
   }
 
   .site-footer {
-    margin-top: var(--section-gap);
-    padding-block: 1.5rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding: 1.5rem var(--gutter) 2rem;
     border-top: 1px solid var(--line);
-    color: var(--muted);
     font-size: var(--text-small);
+    text-align: center;
   }
 </style>

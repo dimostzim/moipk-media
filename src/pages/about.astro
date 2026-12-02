@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { getPage, toParagraphs } from '../data/content.js';
+
+const about = await getPage('about');
+const [leadPhoto, ...otherPhotos] = about.photos;
+---
+
+<Base title="About" description={toParagraphs(about.text)[0]}>
+  <div class="page about">
+    <div class="about-text">
+      <h1 class="heading">{about.heading}</h1>
+      {toParagraphs(about.text).map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    {
+      leadPhoto && (
+        <Image class="about-lead" src={leadPhoto} width={2400} widths={[800, 1400, 2400]} sizes="96vw" quality={80} alt="" />
+      )
+    }
+    <div class="about-pair">
+      {
+        otherPhotos.map((photo) => (
+          <Image
+            src={photo}
+            width={1280}
+            widths={[480, 800, 1280]}
+            sizes="(min-width: 44rem) 48vw, 96vw"
+            quality={78}
+            alt=""
+            loading="lazy"
+          />
+        ))
+      }
+    </div>
+  </div>
+</Base>
+
+<style>
+  .about-text {
+    padding: clamp(1.25rem, 2.5vw, 2rem) clamp(1.25rem, 3.2vw, 3rem) clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--band-gray);
+  }
+
+  .about-text p {
+    max-width: 46rem;
+    margin-top: 1.25rem;
+  }
+
+  .about-text h1 + p {
+    margin-top: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .about :global(img) {
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .about :global(.about-lead) {
+    aspect-ratio: 16 / 9;
+  }
+
+  .about-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.5rem, 1vw, 0.75rem);
+    margin-top: clamp(2rem, 4.5vw, 4rem);
+  }
+
+  .about-pair :global(img) {
+    height: 100%;
+    aspect-ratio: 1;
+  }
+
+  @media (max-width: 44rem) {
+    .about-pair {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

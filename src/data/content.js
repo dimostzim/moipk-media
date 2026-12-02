@@ -1,29 +1,28 @@
 // Reads the editable content in content/ for the pages.
 import { getCollection, getEntry } from 'astro:content';
 
-const HOME_PREVIEW_PHOTOS = 4;
-
-// Visible categories in the order set in the editor. `slug` is the folder name and the page address.
+// Visible categories in the order set in the editor. `slug` is the folder name and the page address;
+// `number` is the two-digit position shown on the category's card.
 export async function getCategories() {
   const entries = await getCollection('categories', (entry) => !entry.data.hidden);
   return entries
     .sort((a, b) => (a.data.order ?? Infinity) - (b.data.order ?? Infinity))
-    .map((entry) => ({
+    .map((entry, index) => ({
       slug: entry.id,
       ...entry.data,
-      homePhotos: entry.data.home_photos?.length ? entry.data.home_photos : pickSpread(entry.data.photos, HOME_PREVIEW_PHOTOS),
+      cover: entry.data.cover ?? entry.data.photos[0],
+      number: String(index + 1).padStart(2, '0'),
     }));
 }
 
-// The content of one home-page section: 'home', 'films', 'about' or 'contact'.
+// The content of one page: 'home', 'photography', 'videography', 'about' or 'contact'.
 export async function getPage(name) {
   const entry = await getEntry(name, name);
   if (!entry) throw new Error(`Missing content/pages/${name}/index.yml`);
   return entry.data;
 }
 
-// `count` photos taken at even intervals, so a preview covers the whole list.
-function pickSpread(photos, count) {
-  const picked = Math.min(count, photos.length);
-  return Array.from({ length: picked }, (_, index) => photos[Math.floor((index * photos.length) / picked)]);
+// A text field holds paragraphs separated by an empty line.
+export function toParagraphs(text) {
+  return text.split(/\n\s*\n/).filter((paragraph) => paragraph.trim());
 }
