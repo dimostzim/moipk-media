@@ -1,0 +1,151 @@
+---
+import markUrl from '../assets/logo/mark.png?url';
+import ThemeToggle from './ThemeToggle.astro';
+import { site } from '../data/site.js';
+import { toUrl } from '../data/urls.js';
+
+const links = [
+  { label: 'Photography', href: toUrl('/#photography') },
+  { label: 'Films', href: toUrl('/#films') },
+  { label: 'About', href: toUrl('/#about') },
+  { label: 'Contact', href: toUrl('/#contact') },
+];
+---
+
+<header class="site-header">
+  <a class="brand" href={toUrl('/')} aria-label={`${site.name}, home`}>
+    <img class="brand-mark" data-brand-mark src={markUrl} alt="" width="44" height="44" />
+    <span class="brand-name">{site.name}</span>
+  </a>
+  <button class="menu-button" data-menu-button aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav id="site-nav" class="site-nav" aria-label="Main">
+    <ul>
+      {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+    </ul>
+  </nav>
+  <ThemeToggle />
+</header>
+
+<script>
+  const button = document.querySelector('[data-menu-button]');
+  const nav = document.getElementById('site-nav');
+
+  function setMenuOpen(open) {
+    button.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('is-open', open);
+  }
+
+  button.addEventListener('click', () => setMenuOpen(button.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setMenuOpen(false);
+  });
+</script>
+
+<style>
+  .site-header {
+    view-transition-name: site-header;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: var(--header-height);
+    padding-inline: var(--gutter);
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    transition:
+      background-color 0.3s,
+      border-color 0.3s;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-right: auto;
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    width: 2.75rem;
+  }
+
+  .brand-name {
+    font-variation-settings: 'FLAR' 100;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    transition: opacity 0.4s;
+  }
+
+  .site-nav ul {
+    display: flex;
+    gap: 1.75rem;
+  }
+
+  .site-nav a {
+    font-size: var(--text-small);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+
+  .menu-button {
+    display: none;
+    padding: 0.4rem 0.2rem;
+    background: none;
+    border: 0;
+    font-size: var(--text-small);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  /* While the hero plays, the header floats over it and the brand waits for the emblem to arrive. */
+  :global(.hero-animated:not(.hero-docked)) .site-header {
+    background: transparent;
+    border-color: transparent;
+  }
+
+  :global(.hero-animated:not(.hero-docked)) .brand-mark {
+    visibility: hidden;
+  }
+
+  :global(.hero-animated:not(.hero-docked)) .brand-name {
+    opacity: 0;
+  }
+
+  @media (max-width: 44rem) {
+    .site-header {
+      gap: 0.75rem;
+    }
+
+    .menu-button {
+      display: block;
+    }
+
+    .site-nav {
+      position: absolute;
+      inset: var(--header-height) 0 auto;
+      display: none;
+      padding: 1rem var(--gutter) 2rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .site-nav.is-open {
+      display: block;
+    }
+
+    .site-nav ul {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .site-nav a {
+      display: block;
+      padding-block: 0.4rem;
+      font-variation-settings: 'FLAR' 100;
+      font-size: 2rem;
+      font-weight: 350;
+    }
+  }
+</style>

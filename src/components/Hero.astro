@@ -1,0 +1,146 @@
+---
+import emblemSvg from '../assets/logo/emblem.svg?raw';
+import eyeSvg from '../assets/logo/eye.svg?raw';
+import eyeUrl from '../assets/logo/eye.svg?url';
+import { site } from '../data/site.js';
+
+const { tagline, statement } = Astro.props;
+
+// The eye is a separate image laid over the emblem; its viewBox says where it sits inside it.
+const [emblemSize] = emblemSvg.match(/viewBox="0 0 (\d+) \1"/).slice(1).map(Number);
+const [eyeX, eyeY, eyeWidth] = eyeSvg.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number);
+const percent = (length) => `${(length / emblemSize) * 100}%`;
+---
+
+<section class="hero" data-hero>
+  <div class="hero-stage" data-hero-stage>
+    <div
+      class="hero-emblem"
+      data-hero-emblem
+      role="img"
+      aria-label={`${site.name} emblem: an eye between mountains, roots and a crescent moon`}
+    >
+      <Fragment set:html={emblemSvg} />
+      <img class="hero-eye" src={eyeUrl} alt="" style={`left:${percent(eyeX)};top:${percent(eyeY)};width:${percent(eyeWidth)}`} />
+    </div>
+    <div class="hero-intro" data-hero-intro>
+      <h1>{site.name}</h1>
+      <p>{tagline}</p>
+      <span class="hero-cue" aria-hidden="true"></span>
+    </div>
+    <p class="hero-statement" data-hero-statement>{statement}</p>
+  </div>
+</section>
+
+<script>
+  import { startHero } from '../scripts/hero.js';
+
+  const hero = document.querySelector('[data-hero]');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) startHero(hero);
+</script>
+
+<style>
+  /* Without the script (or with reduced motion) the hero is a plain, static first screen. */
+  .hero-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1.25rem, 3svh, 2.25rem);
+    min-height: 100svh;
+    padding: calc(var(--header-height) + 1rem) var(--gutter) 2rem;
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .hero-emblem {
+    position: relative;
+    flex: none;
+    width: min(56svh, 82vw);
+    aspect-ratio: 1;
+    will-change: transform;
+  }
+
+  .hero-emblem :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  /* The cells are dark; on the dark theme a light edge keeps them visible once they separate. */
+  :global([data-theme='dark']) .hero-emblem :global(#cells path) {
+    stroke: var(--ink);
+    stroke-opacity: 0.45;
+    stroke-width: 5;
+  }
+
+  .hero-eye {
+    position: absolute;
+    max-width: none;
+  }
+
+  .hero-intro {
+    text-align: center;
+  }
+
+  .hero-intro h1 {
+    font-size: var(--text-display);
+    font-weight: 300;
+  }
+
+  .hero-intro p {
+    margin-top: 0.75rem;
+    color: var(--muted);
+  }
+
+  .hero-statement {
+    max-width: 24em;
+    font-variation-settings: 'FLAR' 100;
+    font-size: var(--text-lead);
+    line-height: 1.3;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  /* An orange line under the tagline that points down: the hero continues on scroll. */
+  .hero-cue {
+    display: none;
+    width: 2px;
+    height: clamp(1.75rem, 5svh, 3rem);
+    margin: 1.25rem auto 0;
+    background: var(--accent);
+  }
+
+  :global(.hero-animated) .hero-cue {
+    display: block;
+  }
+
+  /* With the script running, the stage is pinned while the page scrolls through the hero. */
+  :global(.hero-animated) .hero {
+    height: 260svh;
+  }
+
+  :global(.hero-animated) .hero-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+
+  :global(.hero-animated) .hero-statement {
+    position: absolute;
+    inset: 0;
+    width: calc(100% - 2 * var(--gutter));
+    max-width: 19em;
+    height: fit-content;
+    margin: auto;
+    font-size: var(--text-heading);
+    line-height: 1.12;
+    opacity: 0;
+  }
+
+  /* Once the emblem has landed on the brand mark, the mark in the header takes over. */
+  :global(.hero-docked) .hero-emblem {
+    visibility: hidden;
+  }
+</style>

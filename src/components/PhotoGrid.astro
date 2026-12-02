@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import 'photoswipe/style.css';
+import { getLightboxImage } from '../data/photos.js';
+
+// The photo equal to `transitionPhoto` carries `transitionName`.
+const { photos, label, transitionPhoto, transitionName } = Astro.props;
+const items = await Promise.all(photos.map(async (image) => ({ image, full: await getLightboxImage(image) })));
+---
+
+<!-- Rows of equal height: each photo's share of a row follows its aspect ratio. -->
+<div class="photo-grid" data-photo-grid>
+  {
+    items.map(({ image, full }, index) => (
+      <a
+        href={full.src}
+        data-pswp-width={full.width}
+        data-pswp-height={full.height}
+        style={`--ratio:${(image.width / image.height).toFixed(4)}${image === transitionPhoto ? `;view-transition-name:${transitionName}` : ''}`}
+      >
+        <Image
+          src={image}
+          width={960}
+          widths={[480, 960]}
+          sizes="(min-width: 60rem) 30vw, 50vw"
+          quality={75}
+          alt={`${label}, photo ${index + 1} of ${items.length}`}
+          loading={index < 6 ? 'eager' : 'lazy'}
+        />
+      </a>
+    ))
+  }
+</div>
+
+<script>
+  import PhotoSwipeLightbox from 'photoswipe/lightbox';
+
+  new PhotoSwipeLightbox({
+    gallery: '[data-photo-grid]',
+    children: 'a',
+    pswpModule: () => import('photoswipe'),
+  }).init();
+</script>
+
+<style>
+  .photo-grid {
+    --row-height: clamp(8rem, 17vw, 15rem);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  /* Keeps the last row from stretching to fill the line. */
+  .photo-grid::after {
+    content: '';
+    flex-grow: 1000;
+  }
+
+  a {
+    flex: var(--ratio) 1 calc(var(--ratio) * var(--row-height));
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  a :global(img) {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: var(--ratio);
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+
+  a:hover :global(img) {
+    transform: scale(1.03);
+  }
+</style>

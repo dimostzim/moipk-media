@@ -1,0 +1,95 @@
+---
+import Base from '../../layouts/Base.astro';
+import PhotoGrid from '../../components/PhotoGrid.astro';
+import { getCategories } from '../../data/content.js';
+import { toUrl } from '../../data/urls.js';
+
+export async function getStaticPaths() {
+  const categories = await getCategories();
+  return categories.map((category) => ({
+    params: { category: category.slug },
+    props: { category, otherCategories: categories.filter((other) => other.slug !== category.slug) },
+  }));
+}
+
+const { category, otherCategories } = Astro.props;
+---
+
+<Base title={category.title} description={category.summary}>
+  <div class="page gallery">
+    <header class="gallery-header">
+      <h1 style={`view-transition-name:category-title-${category.slug}`}>{category.title}</h1>
+      <p>{category.summary}</p>
+      <p class="gallery-count">{category.photos.length} photos</p>
+    </header>
+    <!-- The photo that leads the category's row on the home page grows into its place in this grid. -->
+    <PhotoGrid
+      photos={category.photos}
+      label={category.title}
+      transitionPhoto={category.homePhotos[0]}
+      transitionName={`category-photo-${category.slug}`}
+    />
+    <nav class="gallery-more" aria-label="More photography">
+      <h2>More photography</h2>
+      <ul>
+        {
+          otherCategories.map((other) => (
+            <li>
+              <a href={toUrl(`/photography/${other.slug}/`)}>{other.title}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .gallery {
+    padding-top: calc(var(--header-height) + clamp(2.5rem, 7vw, 5rem));
+  }
+
+  .gallery-header {
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  h1 {
+    width: fit-content;
+    font-size: var(--text-display);
+    font-weight: 300;
+  }
+
+  .gallery-header p {
+    max-width: 34rem;
+    margin-top: 1rem;
+    color: var(--muted);
+  }
+
+  .gallery-header .gallery-count {
+    margin-top: 0.25rem;
+    font-size: var(--text-small);
+  }
+
+  .gallery-more {
+    margin-top: var(--section-gap);
+  }
+
+  .gallery-more h2 {
+    color: var(--muted);
+    font-size: var(--text-body);
+    font-variation-settings: 'FLAR' 0;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .gallery-more ul {
+    margin-top: 0.75rem;
+  }
+
+  .gallery-more a {
+    font-variation-settings: 'FLAR' 100;
+    font-size: var(--text-heading);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+const ICON_PATHS = {
+  email: 'M3 6.5h18v11H3zM3.5 7l8.5 6.5L20.5 7',
+  instagram:
+    'M7.5 3.5h9a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-9a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4ZM12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6ZM17 6.9v.2',
+  facebook: 'M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.6 1.7-1.6h1.4V4.3a17 17 0 0 0-2.2-.1c-2.3 0-3.9 1.4-3.9 4v2.3H9v3h2.5V21',
+};
+
+const { name } = Astro.props;
+const path = ICON_PATHS[name];
+if (!path) throw new Error(`Unknown contact icon "${name}". Known icons: ${Object.keys(ICON_PATHS).join(', ')}`);
+---
+
+<svg viewBox="0 0 24 24" aria-hidden="true">
+  <path d={path}></path>
+</svg>
+
+<style>
+  svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>
