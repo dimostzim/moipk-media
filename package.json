@@ -13,8 +13,8 @@
     "logo": "node scripts/make-logo-images.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/cormorant-garamond": "^5.3.0",
     "@fontsource/cutive": "^5.3.0",
+    "@fontsource/gilda-display": "^5.3.0",
     "astro": "^7.4.14",
     "photoswipe": "^5.4.4"
   },

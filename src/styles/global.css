@@ -1,4 +1,4 @@
-@import '@fontsource-variable/cormorant-garamond/wght.css';
+@import '@fontsource/gilda-display/latin-400.css';
 @import '@fontsource/cutive/latin-400.css';
 
 :root {
@@ -16,7 +16,7 @@
   --on-dark: #f9f8f6;
 
   --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-heading: 'Cormorant Garamond Variable', Georgia, serif;
+  --font-heading: 'Gilda Display', Georgia, serif;
   /* The name on the first screen; Apple devices have American Typewriter, others load Cutive. */
   --font-name: 'American Typewriter', Cutive, 'Courier New', serif;
 
@@ -91,8 +91,8 @@ h2,
 h3 {
   font-family: var(--font-heading);
   font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
