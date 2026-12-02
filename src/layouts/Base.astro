@@ -54,11 +54,19 @@ const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | Photograph
     transform: none;
   }
 
+  /* The space above the rule is inside the footer, so nothing behind the page shows through it. */
   .site-footer {
-    margin-top: clamp(2.5rem, 5vw, 4rem);
-    padding: 1.5rem var(--gutter) 2rem;
-    border-top: 1px solid var(--line);
+    position: relative;
+    padding: 0 var(--gutter) 2rem;
+    background: var(--bg);
     font-size: var(--text-small);
     text-align: center;
+  }
+
+  .site-footer::before {
+    content: '';
+    display: block;
+    margin: clamp(2.5rem, 5vw, 4rem) calc(-1 * var(--gutter)) 1.5rem;
+    border-top: 1px solid var(--line);
   }
 </style>

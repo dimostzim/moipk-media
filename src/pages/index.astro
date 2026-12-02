@@ -75,10 +75,16 @@ const portfolioUrl = toUrl('/photography/');
 </Base>
 
 <style>
-  /* First screen: one photo edge to edge, the name on a translucent band, the button below it. */
+  /* First screen: one photo edge to edge, the name on a translucent band, the button below it.
+     It stays in place while the page scrolls, and the sections after it slide up over it. */
   .hero {
-    position: relative;
+    position: sticky;
+    top: var(--header-height);
     height: clamp(26rem, 58vw, calc(100svh - var(--header-height)));
+  }
+
+  .hero ~ :global(section) {
+    position: relative;
   }
 
   .hero :global(img) {
@@ -119,7 +125,8 @@ const portfolioUrl = toUrl('/photography/');
   }
 
   .intro {
-    padding-top: clamp(2rem, 4vw, 3rem);
+    padding-block: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--bg);
     text-align: center;
   }
 
@@ -135,7 +142,6 @@ const portfolioUrl = toUrl('/photography/');
   }
 
   .portfolio {
-    margin-top: clamp(1.5rem, 3vw, 2.25rem);
     padding-block: var(--section-space);
     background: var(--band-stone);
   }
