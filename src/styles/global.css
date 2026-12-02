@@ -57,7 +57,6 @@
 html {
   /* On screens wider than a laptop everything grows with the screen, as it did on the Wix site. */
   font-size: clamp(100%, 1.111vw, 137.5%);
-  scroll-padding-top: var(--header-height);
   -webkit-text-size-adjust: 100%;
 }
 

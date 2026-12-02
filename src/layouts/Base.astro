@@ -4,7 +4,8 @@ import Header from '../components/Header.astro';
 import { site } from '../data/site.js';
 import { toUrl } from '../data/urls.js';
 
-const { title, description = site.description } = Astro.props;
+// `headerOverPhoto`: the page opens with a full-width photo that runs behind the header.
+const { title, description = site.description, headerOverPhoto = false } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | Photography, film and visual storytelling`;
 ---
 
@@ -28,7 +29,7 @@ const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | Photograph
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header />
+    <Header overPhoto={headerOverPhoto} />
     <main id="main">
       <slot />
     </main>

@@ -12,7 +12,7 @@ const photography = await getPage('photography');
 const portfolioUrl = toUrl('/photography/');
 ---
 
-<Base>
+<Base headerOverPhoto>
   <section class="hero">
     <Image
       src={home.hero_photo}
@@ -77,18 +77,18 @@ const portfolioUrl = toUrl('/photography/');
 </Base>
 
 <style>
-  /* First screen: one photo edge to edge, the name on a translucent band, the button below it.
-     The photo stays in place while the page scrolls. The name and the button lie over it and scroll away
-     upwards, and the sections after them slide up over the photo. */
+  /* First screen: one photo filling the screen, behind the header, with the name on a translucent band and
+     the button below it. The photo stays in place while the page scrolls. The name and the button lie over
+     it and leave the screen upwards, and the sections after them slide up over the photo. */
   .hero,
   .hero-overlay {
-    --hero-height: clamp(26rem, 58vw, calc(100svh - var(--header-height)));
+    --hero-height: max(26rem, 100svh);
     height: var(--hero-height);
   }
 
   .hero {
     position: sticky;
-    top: var(--header-height);
+    top: 0;
   }
 
   .hero-overlay {
@@ -108,7 +108,7 @@ const portfolioUrl = toUrl('/photography/');
 
   .hero-text {
     position: absolute;
-    top: 30%;
+    top: 37%;
     left: 0;
     padding: 0.75rem clamp(1rem, 3vw, 2.75rem) 1rem var(--gutter);
     background: rgb(255 255 255 / 0.62);
@@ -223,7 +223,7 @@ const portfolioUrl = toUrl('/photography/');
     }
 
     .hero-text {
-      top: 12%;
+      top: 20%;
       left: var(--gutter);
       right: var(--gutter);
       padding: 1rem 1.25rem;

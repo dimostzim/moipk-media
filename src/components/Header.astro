@@ -4,6 +4,9 @@ import ThemeToggle from './ThemeToggle.astro';
 import { menu, site } from '../data/site.js';
 import { toUrl } from '../data/urls.js';
 
+// `overPhoto` lays the header over the photo that opens the page, as on the home page.
+const { overPhoto = false } = Astro.props;
+
 // The menu entry of the page being shown: an exact match for Home, the start of the address for the others.
 const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
 const isCurrent = (path) => {
@@ -12,7 +15,7 @@ const isCurrent = (path) => {
 };
 ---
 
-<header class="site-header">
+<header class:list={['site-header', { 'over-photo': overPhoto }]}>
   <a class="brand" href={toUrl('/')} aria-label={`${site.name}, home`}>
     <img src={markUrl} alt="" width="44" height="44" />
   </a>
@@ -51,9 +54,9 @@ const isCurrent = (path) => {
 </script>
 
 <style>
+  /* The header scrolls away with the page. */
   .site-header {
-    position: sticky;
-    top: 0;
+    position: relative;
     z-index: 50;
     display: flex;
     align-items: center;
@@ -62,6 +65,16 @@ const isCurrent = (path) => {
     padding-inline: var(--gutter);
     background: var(--bg);
     transition: background-color 0.3s;
+  }
+
+  .over-photo {
+    position: absolute;
+    inset: 0 0 auto;
+    background: transparent;
+  }
+
+  .over-photo .menu-bar {
+    background: color-mix(in srgb, var(--band-gray) 78%, transparent);
   }
 
   .brand img {
@@ -146,10 +159,16 @@ const isCurrent = (path) => {
       display: block;
     }
 
-    .menu-bar {
+    .menu-bar,
+    .over-photo .menu-bar {
       flex: none;
       padding: 0;
       background: none;
+    }
+
+    /* Over a photo the bare logo and buttons need a light strip behind them to stay readable. */
+    .over-photo {
+      background: color-mix(in srgb, var(--bg) 70%, transparent);
     }
 
     .site-nav {
