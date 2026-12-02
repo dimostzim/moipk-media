@@ -2,13 +2,23 @@
 import Base from '../../layouts/Base.astro';
 import PhotoGrid from '../../components/PhotoGrid.astro';
 import { getCategories } from '../../data/content.js';
+import { toUrl } from '../../data/urls.js';
 
+// Each category links to the one before and the one after it; the ends wrap around.
 export async function getStaticPaths() {
   const categories = await getCategories();
-  return categories.map((category) => ({ params: { category: category.slug }, props: { category } }));
+  return categories.map((category, index) => ({
+    params: { category: category.slug },
+    props: {
+      category,
+      previous: categories.at(index - 1),
+      next: categories[(index + 1) % categories.length],
+    },
+  }));
 }
 
-const { category } = Astro.props;
+const { category, previous, next } = Astro.props;
+const ARROW_PATH = 'M3 12h17M14 6l6 6-6 6';
 ---
 
 <Base title={category.title} description={category.description}>
@@ -18,6 +28,18 @@ const { category } = Astro.props;
       <p>{category.description}</p>
     </header>
     <PhotoGrid photos={category.photos} label={category.title} />
+    <nav class="gallery-nav" aria-label="Other categories">
+      <a class="previous" href={toUrl(`/photography/${previous.slug}/`)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ARROW_PATH}></path></svg>
+        <span class="visually-hidden">Previous:</span>
+        {previous.title}
+      </a>
+      <a class="next" href={toUrl(`/photography/${next.slug}/`)}>
+        <span class="visually-hidden">Next:</span>
+        {next.title}
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ARROW_PATH}></path></svg>
+      </a>
+    </nav>
   </div>
 </Base>
 
@@ -31,5 +53,46 @@ const { category } = Astro.props;
     max-width: 44rem;
     margin: clamp(1.5rem, 3vw, 3rem) auto 0;
     font-size: 1rem;
+  }
+
+  .gallery-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-top: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .gallery-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 0.9rem + 1.6vw, 2.25rem);
+    line-height: 1.1;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .gallery-nav a:hover {
+    color: var(--accent);
+  }
+
+  .gallery-nav .next {
+    text-align: right;
+  }
+
+  svg {
+    flex: none;
+    width: clamp(1.75rem, 3vw, 3rem);
+    height: clamp(1.75rem, 3vw, 3rem);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .previous svg {
+    transform: scaleX(-1);
   }
 </style>
