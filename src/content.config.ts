@@ -1,7 +1,8 @@
-// Shapes of the files in content/. The editor at /admin writes these files; public/admin/config.yml lists the same fields.
+// Shapes of the files in content/. The editor at /admin writes these files; src/admin/schema.js lists the same fields.
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { CONTACT_ICON_PATHS } from './data/contact-icons.js';
 
 // Every entry is a folder holding index.yml and its images; the folder name is the entry id.
 const bundles = (base: string, pattern: string) =>
@@ -13,7 +14,7 @@ const categories = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      description: z.string(),
+      description: z.string().default(''),
       // Written by the editor when categories are dragged into order; a new category has none yet.
       order: z.number().optional(),
       hidden: z.boolean().default(false),
@@ -66,7 +67,7 @@ const contact = defineCollection({
       heading: z.string(),
       text: z.string(),
       photo: image().optional(),
-      links: z.array(z.object({ label: z.string(), icon: z.enum(['email', 'instagram', 'facebook']), link: z.string() })),
+      links: z.array(z.object({ label: z.string(), icon: z.enum(Object.keys(CONTACT_ICON_PATHS) as [string, ...string[]]), link: z.string() })),
     }),
 });
 

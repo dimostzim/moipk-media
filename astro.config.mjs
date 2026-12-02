@@ -13,7 +13,10 @@ const WIX_REDIRECTS = {
   '/portfolio-collections/my-portfolio/my-project-6': '../../../photography/social-media/',
 };
 
+// The photo manager's first address, now part of the editor.
+const EDITOR_REDIRECTS = { '/admin/photos': '../' };
+
 // https://astro.build/config
 export default defineConfig({
-  redirects: WIX_REDIRECTS,
+  redirects: { ...WIX_REDIRECTS, ...EDITOR_REDIRECTS },
 });

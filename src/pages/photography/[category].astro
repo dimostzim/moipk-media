@@ -21,11 +21,11 @@ const { category, previous, next } = Astro.props;
 const ARROW_PATH = 'M3 12h17M14 6l6 6-6 6';
 ---
 
-<Base title={category.title} description={category.description}>
+<Base title={category.title} description={category.description || undefined}>
   <div class="page gallery">
     <header class="gallery-header">
       <h1 class="title">{category.title}</h1>
-      <p>{category.description}</p>
+      {category.description && <p>{category.description}</p>}
     </header>
     <PhotoGrid photos={category.photos} label={category.title} />
     <nav class="gallery-nav" aria-label="Other categories">

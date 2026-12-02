@@ -1,0 +1,372 @@
+---
+import '../../styles/global.css';
+import { site } from '../../data/site.js';
+import { toUrl } from '../../data/urls.js';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Editor | {site.name}</title>
+    <link rel="icon" type="image/png" href={toUrl('/favicon.png')} />
+  </head>
+  <body class="editor">
+    <header class="bar">
+      <h1>{site.name} editor</h1>
+      <a href={toUrl('/')} target="_blank">View the website</a>
+      <span class="status" data-part="status" role="status"></span>
+      <button type="button" class="primary" data-part="saveButton" disabled>Save</button>
+    </header>
+
+    <form class="sign-in" data-part="signIn" hidden>
+      <label for="access-key">Access key</label>
+      <input id="access-key" data-part="keyInput" type="password" autocomplete="off" required />
+      <button class="primary">Sign in</button>
+      <p class="problem" data-part="signInError"></p>
+    </form>
+
+    <p class="loading" data-part="loading">Loading…</p>
+
+    <main data-part="editor" data-thumbnails-url={toUrl('/admin/thumbnails.json')} hidden>
+      <nav class="sections" data-part="sections" aria-label="Pages of the website"></nav>
+      <div class="section" data-part="section"></div>
+      <button type="button" class="link" data-part="signOut">Forget the access key on this device</button>
+    </main>
+
+    <script>
+      import '../../admin/editor.js';
+    </script>
+  </body>
+</html>
+
+<!-- Global because the script creates most of the page. Every rule is tied to this page's body class. -->
+<style is:global>
+  .editor {
+    --bar-height: 3.5rem;
+    padding: 0 var(--gutter) 4rem;
+    font-size: 0.9375rem;
+  }
+
+  /* The bar with the Save button stays on screen. */
+  .editor .bar {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    height: var(--bar-height);
+    background: var(--bg);
+    border-bottom: 1px solid var(--band-stone);
+  }
+
+  .editor h1 {
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .editor h2 {
+    margin-top: 2.5rem;
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .editor .status {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  .editor .problem,
+  .editor .status.is-problem {
+    color: #c0392b;
+  }
+
+  .editor button,
+  .editor input:not([type='checkbox'], [type='range']),
+  .editor textarea,
+  .editor select {
+    padding: 0.45rem 0.7rem;
+    background: var(--bg);
+    border: 1px solid var(--muted);
+    border-radius: 0.35rem;
+    color: var(--ink);
+    font: inherit;
+  }
+
+  .editor button {
+    cursor: pointer;
+  }
+
+  .editor button:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+
+  .editor button:not(:disabled):hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .editor .primary,
+  .editor .primary:not(:disabled):hover,
+  .editor button[aria-pressed='true'],
+  .editor button[aria-pressed='true']:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+
+  .editor .primary:not(:disabled):hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* A dot marks a section or category with changes that are not saved yet. */
+  .editor button.is-changed::after {
+    content: ' •';
+    color: var(--accent);
+  }
+
+  .editor .link {
+    margin-top: 3rem;
+    padding: 0;
+    border: 0;
+    color: var(--muted);
+    text-decoration: underline;
+  }
+
+  /* Only while shown: a display value here would otherwise override the hidden attribute. */
+  .editor .sign-in:not([hidden]) {
+    display: grid;
+    gap: 0.6rem;
+    max-width: 24rem;
+    margin-top: 3rem;
+  }
+
+  .editor .loading {
+    margin-top: 3rem;
+  }
+
+  .editor .sections,
+  .editor .category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .editor .sections {
+    margin-block: 1.25rem 2rem;
+  }
+
+  .editor .sections button {
+    padding: 0.6rem 1.1rem;
+    font-size: 1.0625rem;
+  }
+
+  .editor .category-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    margin-block: 0.75rem 1.5rem;
+  }
+
+  .editor .category-tabs button {
+    cursor: grab;
+  }
+
+  .editor .fields {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .editor .field {
+    display: grid;
+    justify-items: start;
+    gap: 0.35rem;
+  }
+
+  .editor .field-label {
+    font-weight: 600;
+  }
+
+  .editor small {
+    display: block;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .editor .field > input:not([type='checkbox']),
+  .editor .field > textarea {
+    width: min(100%, 46rem);
+  }
+
+  .editor textarea {
+    min-height: 7.5rem;
+    resize: vertical;
+  }
+
+  .editor .checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .editor .preview {
+    height: 9rem;
+    background: var(--band-gray);
+  }
+
+  .editor .preview.is-empty {
+    display: grid;
+    place-items: center;
+    width: 13.5rem;
+    color: var(--muted);
+  }
+
+  .editor .buttons {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  /* Repeated items, such as videos: one card each. */
+  .editor .items {
+    display: grid;
+    gap: 0.75rem;
+    width: min(100%, 52rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .editor .item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--band-gray);
+    border-radius: 0.5rem;
+  }
+
+  .editor .item > button {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .editor .handle {
+    font-size: 1.25rem;
+    cursor: grab;
+    user-select: none;
+  }
+
+  .editor .category {
+    display: grid;
+    justify-items: start;
+    gap: 2rem;
+  }
+
+  .editor .category > .fields {
+    width: 100%;
+  }
+
+  .editor .toolbar {
+    position: sticky;
+    top: var(--bar-height);
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding-block: 0.6rem;
+    background: var(--bg);
+  }
+
+  .editor .zoom {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: 0.75rem;
+  }
+
+  .editor .zoom input {
+    width: 8rem;
+    accent-color: var(--accent);
+  }
+
+  .editor .count {
+    margin-left: auto;
+    color: var(--muted);
+  }
+
+  /* Photos keep their shape and share a row height, which the Size slider sets. */
+  .editor .grid {
+    --tile-height: 7.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    width: 100%;
+    min-height: var(--tile-height);
+    margin: 0;
+    padding: 0;
+    counter-reset: photo;
+    list-style: none;
+  }
+
+  .editor .grid li {
+    position: relative;
+    height: var(--tile-height);
+    counter-increment: photo;
+    background: var(--band-gray);
+    cursor: grab;
+    outline: 3px solid transparent;
+    outline-offset: -3px;
+  }
+
+  .editor .grid img {
+    width: auto;
+    max-width: none;
+    height: 100%;
+  }
+
+  .editor .grid li::before {
+    content: counter(photo);
+    position: absolute;
+    top: 0.25rem;
+    left: 0.25rem;
+    min-width: 1.4rem;
+    padding: 0.05rem 0.3rem;
+    background: rgb(26 26 26 / 0.7);
+    border-radius: 0.7rem;
+    color: #fff;
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  .editor .grid li.is-cover::after {
+    content: 'Cover';
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    padding: 0.05rem 0.4rem;
+    background: #2e9e4f;
+    border-radius: 0.2rem;
+    color: #fff;
+    font-size: 0.75rem;
+  }
+
+  .editor .grid li.is-selected {
+    outline-color: var(--accent);
+  }
+
+  .editor .grid li.is-selected img {
+    opacity: 0.7;
+  }
+</style>

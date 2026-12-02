@@ -12,7 +12,7 @@ const { category, sizes, showDescription = false } = Astro.props;
     <h3>{category.title}</h3>
     <span class="card-number">{category.number}</span>
   </span>
-  {showDescription && <p>{category.description}</p>}
+  {showDescription && category.description && <p>{category.description}</p>}
 </a>
 
 <style>

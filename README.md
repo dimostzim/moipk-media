@@ -4,14 +4,11 @@ The website of moipk media, a photography and visual content studio in Alexandro
 
 ## Change the content
 
-Photos, their order, the texts, the films and the contact links are edited in the browser at `/admin` on the published site, with no code involved. A save there commits to this repository, and the site rebuilds itself in a few minutes.
+Photos, their order, the texts, the videos and the contact links are edited in the browser at `/admin` on the published site, with no code involved. A save there makes one commit to this repository, and the site rebuilds itself in a few minutes.
 
-There are two pages for this:
+The editor is part of this project (`src/admin/`). It has one section per page of the website and opens on Photography, where every photo of a category is shown as a thumbnail grid: drag to reorder, select and delete, upload from the computer, choose the cover.
 
-- `/admin/photos/` is the "Manage photos" page (`src/photo-manager/`). It shows every photo of a category as a thumbnail grid: drag to reorder, select and delete, add many at once, choose the cover.
-- `/admin/` is [Sveltia CMS](https://sveltiacms.app), for the texts, the videos, the contact links and the order of the categories.
-
-Both write the files in `content/`:
+It writes the files in `content/`:
 
 | File | Holds |
 | --- | --- |
@@ -22,24 +19,13 @@ Both write the files in `content/`:
 | `content/pages/about/index.yml` | The About text and photos |
 | `content/pages/contact/index.yml` | The contact heading, text, photo and links |
 
-The fields of each file are declared twice and must stay in step: for the site in `src/content.config.ts`, and for the editor in `public/admin/config.yml`.
+The fields of each file are declared twice and must stay in step: for the site in `src/content.config.ts`, and for the editor in `src/admin/schema.js`.
 
 Upload JPEG files of a few megabytes; the build makes the small versions the site serves.
 
 ### Signing in to the editor
 
-Both pages take a GitHub fine-grained token that has read and write access to this repository's contents. "Manage photos" asks for it as the access key; in Sveltia CMS it goes under **Sign In Using Access Token**.
-
-For Sveltia CMS, a sign-in without a token needs a one-time setup of [Sveltia CMS Additions](https://sveltiacms.app/en/docs/additions/setup), a free service that runs on your own Cloudflare account. After its setup wizard, add its address to `backend` in `public/admin/config.yml`:
-
-```yaml
-backend:
-  name: github
-  repo: dimostzim/moipk-media
-  branch: main
-  auth_type: additions
-  base_url: https://<the worker's address>
-```
+The editor asks once per device for an access key: a GitHub fine-grained token that has read and write access to this repository's contents. Every save is made in the name of the account that created the token.
 
 ## Run it locally
 
@@ -53,7 +39,7 @@ npm run build    # writes the finished site to dist/
 
 The first build resizes every photo and takes about two minutes. Later builds reuse the resized files.
 
-In Chrome or Edge, `http://localhost:4321/admin/` also edits the local files: choose **Work with Local Repository** and select this folder.
+The editor at `http://localhost:4321/admin/` works locally too, but it always reads and writes the repository on GitHub, not the files on this computer.
 
 ## Change the logo
 
