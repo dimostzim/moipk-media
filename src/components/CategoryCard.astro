@@ -44,15 +44,11 @@ const { category, sizes, showDescription = false } = Astro.props;
 
   h3 {
     font-size: inherit;
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.2em;
-    transition: text-decoration-color 0.2s;
+    transition: color 0.2s;
   }
 
   .card:hover h3 {
-    text-decoration-color: var(--accent);
+    color: var(--accent);
   }
 
   p {

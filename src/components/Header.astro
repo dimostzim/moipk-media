@@ -82,17 +82,14 @@ const isCurrent = (path) => {
   .site-nav a {
     font-size: 1.125rem;
     letter-spacing: 0.01em;
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-decoration-thickness: 2px;
+    text-decoration: none;
     text-transform: uppercase;
-    text-underline-offset: 0.3em;
-    transition: text-decoration-color 0.2s;
+    transition: color 0.2s;
   }
 
   .site-nav a:hover,
   .site-nav a[aria-current='page'] {
-    text-decoration-color: var(--accent);
+    color: var(--accent);
   }
 
   .menu-button {
