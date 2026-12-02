@@ -6,7 +6,12 @@ The website of moipk media, a photography and visual content studio in Alexandro
 
 Photos, their order, the texts, the films and the contact links are edited in the browser at `/admin` on the published site, with no code involved. A save there commits to this repository, and the site rebuilds itself in a few minutes.
 
-The editor is [Sveltia CMS](https://sveltiacms.app). It writes the files in `content/`:
+There are two pages for this:
+
+- `/admin/photos/` is the "Manage photos" page (`src/photo-manager/`). It shows every photo of a category as a thumbnail grid: drag to reorder, select and delete, add many at once, choose the cover.
+- `/admin/` is [Sveltia CMS](https://sveltiacms.app), for the texts, the videos, the contact links and the order of the categories.
+
+Both write the files in `content/`:
 
 | File | Holds |
 | --- | --- |
@@ -23,9 +28,9 @@ Upload JPEG files of a few megabytes; the build makes the small versions the sit
 
 ### Signing in to the editor
 
-Anyone with write access to this repository can sign in at `/admin` with **Sign In Using Access Token**, using a GitHub fine-grained token that has read and write access to this repository's contents.
+Both pages take a GitHub fine-grained token that has read and write access to this repository's contents. "Manage photos" asks for it as the access key; in Sveltia CMS it goes under **Sign In Using Access Token**.
 
-A sign-in without a token needs a one-time setup of [Sveltia CMS Additions](https://sveltiacms.app/en/docs/additions/setup), a free service that runs on your own Cloudflare account. After its setup wizard, add its address to `backend` in `public/admin/config.yml`:
+For Sveltia CMS, a sign-in without a token needs a one-time setup of [Sveltia CMS Additions](https://sveltiacms.app/en/docs/additions/setup), a free service that runs on your own Cloudflare account. After its setup wizard, add its address to `backend` in `public/admin/config.yml`:
 
 ```yaml
 backend:
