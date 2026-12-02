@@ -1,0 +1,12 @@
+heading: "Let's create something visual."
+text: "Open to projects, collaborations and creative ideas."
+links:
+  - label: "Email"
+    icon: email
+    link: "mailto:moikostantinos@gmail.com?subject=Website"
+  - label: "Instagram"
+    icon: instagram
+    link: "https://www.instagram.com/moipk/"
+  - label: "Facebook"
+    icon: facebook
+    link: "https://www.facebook.com/MoiPks/"
