@@ -27,7 +27,7 @@
   --text-title: clamp(2.75rem, 1.4rem + 5.4vw, 5.75rem);
 
   --gutter: clamp(1.125rem, 2.6vw, 2.5rem);
-  --header-height: 4.5rem;
+  --header-height: 5rem;
   --section-space: clamp(3rem, 7vw, 6rem);
 
   color-scheme: light;
@@ -55,6 +55,8 @@
 }
 
 html {
+  /* On screens wider than a laptop everything grows with the screen, as it did on the Wix site. */
+  font-size: clamp(100%, 1.111vw, 137.5%);
   scroll-padding-top: var(--header-height);
   -webkit-text-size-adjust: 100%;
 }
