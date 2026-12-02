@@ -24,12 +24,14 @@ const portfolioUrl = toUrl('/photography/');
       loading="eager"
       fetchpriority="high"
     />
+  </section>
+  <div class="hero-overlay">
     <div class="hero-text">
       <h1>{site.name}</h1>
       <p>{home.tagline}</p>
     </div>
     <a class="button hero-button" href={portfolioUrl}>View Portfolio</a>
-  </section>
+  </div>
 
   <section class="intro page">
     <h2 class="heading">{home.intro_heading}</h2>
@@ -76,14 +78,25 @@ const portfolioUrl = toUrl('/photography/');
 
 <style>
   /* First screen: one photo edge to edge, the name on a translucent band, the button below it.
-     It stays in place while the page scrolls, and the sections after it slide up over it. */
+     The photo stays in place while the page scrolls. The name and the button lie over it and scroll away
+     upwards, and the sections after them slide up over the photo. */
+  .hero,
+  .hero-overlay {
+    --hero-height: clamp(26rem, 58vw, calc(100svh - var(--header-height)));
+    height: var(--hero-height);
+  }
+
   .hero {
     position: sticky;
     top: var(--header-height);
-    height: clamp(26rem, 58vw, calc(100svh - var(--header-height)));
   }
 
-  .hero ~ :global(section) {
+  .hero-overlay {
+    position: relative;
+    margin-top: calc(-1 * var(--hero-height));
+  }
+
+  .hero-overlay ~ :global(section) {
     position: relative;
   }
 
@@ -102,7 +115,7 @@ const portfolioUrl = toUrl('/photography/');
     color: #1a1a1a;
   }
 
-  .hero h1 {
+  .hero-text h1 {
     font-family: var(--font-name);
     font-weight: 300;
     font-size: clamp(2.25rem, 1.2rem + 4.4vw, 5rem);
@@ -204,8 +217,9 @@ const portfolioUrl = toUrl('/photography/');
   }
 
   @media (max-width: 52rem) {
-    .hero {
-      height: 72svh;
+    .hero,
+    .hero-overlay {
+      --hero-height: 72svh;
     }
 
     .hero-text {
