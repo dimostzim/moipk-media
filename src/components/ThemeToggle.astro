@@ -33,25 +33,22 @@
     height: 1.75rem;
     padding: 0;
     background: none;
-    border: 1px solid var(--line);
-    border-radius: 50%;
+    border: 0;
     cursor: pointer;
-    transition:
-      border-color 0.2s,
-      color 0.2s;
+    transition: color 0.2s;
   }
 
   .theme-toggle:hover {
-    border-color: var(--accent);
     color: var(--accent);
   }
 
+  /* Drawn as tall and as heavy as the capital letters of the menu beside it. */
   svg {
-    width: 0.9375rem;
-    height: 0.9375rem;
+    width: 1.25rem;
+    height: 1.25rem;
     fill: none;
     stroke: currentColor;
-    stroke-width: 1.6;
+    stroke-width: 2.4;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
