@@ -20,8 +20,8 @@
   /* The name on the first screen; Apple devices have American Typewriter, others load Cutive. */
   --font-name: 'American Typewriter', Cutive, 'Courier New', serif;
 
-  --text-small: 0.875rem;
-  --text-body: 1.0625rem;
+  --text-small: 0.9375rem;
+  --text-body: 1.125rem;
   --text-card: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
   --text-heading: clamp(2.25rem, 1.4rem + 3.2vw, 4rem);
   --text-title: clamp(2.75rem, 1.4rem + 5.4vw, 5.75rem);

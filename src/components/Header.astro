@@ -20,6 +20,8 @@ const isCurrent = (path) => {
     <span class="visually-hidden">Menu</span>
     <span class="menu-lines" aria-hidden="true"></span>
   </button>
+  <!-- On wide screens the menu and the theme switch share one bar that runs to the right edge. -->
+  <div class="menu-bar">
   <nav id="site-nav" class="site-nav" aria-label="Main">
     <ul>
       {
@@ -34,6 +36,7 @@ const isCurrent = (path) => {
     </ul>
   </nav>
   <ThemeToggle />
+  </div>
 </header>
 
 <script>
@@ -65,12 +68,18 @@ const isCurrent = (path) => {
     width: 3.25rem;
   }
 
-  /* The menu sits in a soft bar and spreads its entries across it. */
+  .menu-bar {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    padding: 0.35rem 0.6rem 0.35rem 1rem;
+    background: var(--band-gray);
+  }
+
+  /* The menu spreads its entries across the bar. */
   .site-nav {
     flex: 1;
-    max-width: 72rem;
-    padding: 0.5rem 1rem;
-    background: var(--band-gray);
   }
 
   .site-nav ul {
@@ -137,11 +146,16 @@ const isCurrent = (path) => {
       display: block;
     }
 
+    .menu-bar {
+      flex: none;
+      padding: 0;
+      background: none;
+    }
+
     .site-nav {
       position: absolute;
       inset: var(--header-height) 0 auto;
       display: none;
-      max-width: none;
       padding: 1rem var(--gutter) 2rem;
       background: var(--bg);
       border-bottom: 1px solid var(--line);
