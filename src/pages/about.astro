@@ -51,6 +51,10 @@ const [leadPhoto, ...otherPhotos] = about.photos;
     margin-top: clamp(1.25rem, 2.5vw, 2rem);
   }
 
+  .about {
+    --photo-gap: clamp(0.5rem, 1vw, 0.75rem);
+  }
+
   .about :global(img) {
     width: 100%;
     object-fit: cover;
@@ -63,8 +67,8 @@ const [leadPhoto, ...otherPhotos] = about.photos;
   .about-pair {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(0.5rem, 1vw, 0.75rem);
-    margin-top: clamp(2rem, 4.5vw, 4rem);
+    gap: var(--photo-gap);
+    margin-top: var(--photo-gap);
   }
 
   .about-pair :global(img) {

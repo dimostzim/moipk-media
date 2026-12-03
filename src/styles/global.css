@@ -28,6 +28,7 @@
 
   --gutter: clamp(1.125rem, 2.6vw, 2.5rem);
   --header-height: 5rem;
+  --menu-bar-height: 2.75rem;
   --section-space: clamp(3rem, 7vw, 6rem);
 
   color-scheme: light;

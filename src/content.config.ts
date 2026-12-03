@@ -36,6 +36,7 @@ const home = defineCollection({
       narrative_heading: z.string(),
       narrative_text: z.string(),
       narrative_photo: image(),
+      narrative_photo_position: z.coerce.number().min(0).max(100).default(50),
       closing_heading: z.string(),
     }),
 });
@@ -51,7 +52,7 @@ const videography = defineCollection({
     z.object({
       heading: z.string(),
       intro: z.string(),
-      films: z.array(z.object({ link: z.string(), title: z.string(), credit: z.string().optional(), thumbnail: image() })),
+      films: z.array(z.object({ link: z.string(), title: z.string(), thumbnail: image() })),
     }),
 });
 

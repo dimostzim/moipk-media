@@ -37,9 +37,13 @@ const items = await Promise.all(
 <script>
   import PhotoSwipeLightbox from 'photoswipe/lightbox';
 
+  // The opened photo fades in over a plain page-coloured screen, with room around it.
   new PhotoSwipeLightbox({
     gallery: '[data-photo-grid]',
     children: 'a',
+    bgOpacity: 1,
+    showHideAnimationType: 'fade',
+    paddingFn: ({ x, y }) => ({ top: y * 0.06, bottom: y * 0.06, left: x * 0.06, right: x * 0.06 }),
     pswpModule: () => import('photoswipe'),
   }).init();
 </script>
@@ -65,7 +69,9 @@ const items = await Promise.all(
     height: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    transition: transform 0.5s;
+    transition:
+      transform 0.5s,
+      filter 0.3s;
   }
 
   .lead :global(img) {
@@ -79,6 +85,20 @@ const items = await Promise.all(
 
   a:hover :global(img) {
     transform: scale(1.02);
+    filter: brightness(0.72);
+  }
+
+  /* The screen behind an opened photo and the buttons on it take the colours of the page. */
+  :global(.pswp) {
+    --pswp-bg: var(--bg);
+    --pswp-icon-color: var(--ink);
+    --pswp-icon-color-secondary: var(--bg);
+    --pswp-icon-stroke-color: var(--bg);
+  }
+
+  :global(.pswp__counter) {
+    color: var(--ink);
+    text-shadow: none;
   }
 
   @media (max-width: 44rem) {

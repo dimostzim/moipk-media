@@ -77,8 +77,10 @@ const isCurrent = (path) => {
     background: color-mix(in srgb, var(--band-gray) 78%, transparent);
   }
 
+  /* The logo is as tall as the bar that holds the menu. */
   .brand img {
-    width: 3.25rem;
+    width: auto;
+    height: var(--menu-bar-height);
   }
 
   .menu-bar {
@@ -86,7 +88,8 @@ const isCurrent = (path) => {
     display: flex;
     align-items: center;
     gap: clamp(1.5rem, 4vw, 4rem);
-    padding: 0.35rem 0.6rem 0.35rem 1rem;
+    height: var(--menu-bar-height);
+    padding-inline: 1rem 0.6rem;
     background: var(--band-gray);
   }
 
@@ -162,6 +165,7 @@ const isCurrent = (path) => {
     .menu-bar,
     .over-photo .menu-bar {
       flex: none;
+      height: auto;
       padding: 0;
       background: none;
     }
