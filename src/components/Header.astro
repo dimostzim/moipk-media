@@ -83,11 +83,11 @@ const isCurrent = (path) => {
     font-size: var(--menu-text-size);
   }
 
-  /* The logo is as tall as the capital letters of the menu; 0.72em is their height where `cap` is unknown. */
+  /* The logo reads as tall as the capital letters of the menu. Those are 0.72em tall; a round shape of
+     exactly that height looks smaller than the letters, so the logo is drawn a quarter taller. */
   .brand img {
     width: auto;
-    height: 0.72em;
-    height: 1cap;
+    height: 0.9em;
   }
 
   .menu-bar {
