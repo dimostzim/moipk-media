@@ -38,8 +38,10 @@ const { film } = Astro.props;
     transition: background-color 0.2s;
   }
 
-  .film:hover .film-play {
-    background: var(--accent);
+  @media (hover: hover) {
+    .film:hover .film-play {
+      background: var(--accent);
+    }
   }
 
   .film-play::after {

@@ -72,8 +72,10 @@ const ARROW_PATH = 'M3 12h17M14 6l6 6-6 6';
     transition: color 0.2s;
   }
 
-  .gallery-nav a:hover {
-    color: var(--accent);
+  @media (hover: hover) {
+    .gallery-nav a:hover {
+      color: var(--accent);
+    }
   }
 
   .gallery-nav .next {

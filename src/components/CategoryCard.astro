@@ -70,8 +70,10 @@ const mobileCover = category.cover_mobile;
     transition: color 0.2s;
   }
 
-  .card:hover h3 {
-    color: var(--accent);
+  @media (hover: hover) {
+    .card:hover h3 {
+      color: var(--accent);
+    }
   }
 
   p {

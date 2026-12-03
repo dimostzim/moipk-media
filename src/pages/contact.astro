@@ -80,8 +80,10 @@ const contact = await getPage('contact');
     transition: color 0.2s;
   }
 
-  a:hover span {
-    color: var(--accent);
+  @media (hover: hover) {
+    a:hover span {
+      color: var(--accent);
+    }
   }
 
   /* The photo is shown whole, never cut. */

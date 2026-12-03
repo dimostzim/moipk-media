@@ -118,9 +118,14 @@ const isCurrent = (path) => {
     transition: color 0.2s;
   }
 
-  .site-nav a:hover,
   .site-nav a[aria-current='page'] {
     color: var(--accent);
+  }
+
+  @media (hover: hover) {
+    .site-nav a:hover {
+      color: var(--accent);
+    }
   }
 
   .menu-button {

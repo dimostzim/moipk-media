@@ -121,6 +121,19 @@ button {
   color: #1a1a1a;
 }
 
+/* Photos and the links around them cannot be selected: on a touch screen a touch that starts on a photo
+   while scrolling would select it, and it would stay tinted with the selection colour. */
+img,
+a:has(img) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* No flash on the thing touched; a touch only opens it. */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
 .page {
   padding-inline: var(--gutter);
 }
@@ -151,10 +164,14 @@ button {
   color: var(--ink);
 }
 
-.button:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #1a1a1a;
+/* Hover looks are given only where there is a pointer, here and in the components: on a touch screen they
+   would stay on the last thing touched. */
+@media (hover: hover) {
+  .button:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #1a1a1a;
+  }
 }
 
 .visually-hidden {
