@@ -38,9 +38,12 @@ const { category, sizes, showDescription = false } = Astro.props;
       filter 0.3s;
   }
 
-  .card:hover :global(img) {
-    transform: scale(1.1);
-    filter: brightness(1.06);
+  /* Only where there is a pointer: on a touch screen the hover look would stay on a cover after a tap. */
+  @media (hover: hover) {
+    .card:hover :global(img) {
+      transform: scale(1.1);
+      filter: brightness(1.06);
+    }
   }
 
   .card-label {
