@@ -29,6 +29,7 @@ const home = defineCollection({
     z.object({
       tagline: z.string(),
       hero_photo: image(),
+      hero_photo_phone: image().optional(),
       intro_heading: z.string(),
       intro_text: z.string(),
       intro_photo: image(),

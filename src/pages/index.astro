@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CategoryCard from '../components/CategoryCard.astro';
 import { getCategories, getPage } from '../data/content.js';
@@ -10,20 +10,26 @@ const categories = await getCategories();
 const home = await getPage('home');
 const photography = await getPage('photography');
 const portfolioUrl = toUrl('/photography/');
+// Phones may get a photo of their own on the first screen, where an upright one fits better.
+const heroPhotoPhone =
+  home.hero_photo_phone && (await getImage({ src: home.hero_photo_phone, widths: [640, 960, 1280], format: 'webp', quality: 80 }));
 ---
 
 <Base headerOverPhoto>
   <section class="hero">
-    <Image
-      src={home.hero_photo}
-      width={2400}
-      widths={[800, 1400, 2000, 2400]}
-      sizes="100vw"
-      quality={80}
-      alt=""
-      loading="eager"
-      fetchpriority="high"
-    />
+    <picture>
+      {heroPhotoPhone && <source media="(max-width: 52rem)" srcset={heroPhotoPhone.srcSet.attribute} sizes="100vw" />}
+      <Image
+        src={home.hero_photo}
+        width={2400}
+        widths={[800, 1400, 2000, 2400]}
+        sizes="100vw"
+        quality={80}
+        alt=""
+        loading="eager"
+        fetchpriority="high"
+      />
+    </picture>
   </section>
   <div class="hero-overlay">
     <div class="hero-text">
@@ -99,6 +105,11 @@ const portfolioUrl = toUrl('/photography/');
 
   .hero-overlay ~ :global(section) {
     position: relative;
+  }
+
+  .hero picture {
+    display: block;
+    height: 100%;
   }
 
   .hero :global(img) {

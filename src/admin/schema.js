@@ -28,6 +28,13 @@ export const PAGES = [
     fields: [
       { name: 'tagline', label: 'Line under the name', type: 'text' },
       { name: 'hero_photo', label: 'First photo', type: 'image', hint: 'Fills the first screen, behind the name.' },
+      {
+        name: 'hero_photo_phone',
+        label: 'First photo on phones',
+        type: 'image',
+        optional: true,
+        hint: 'Shown on phones in place of the first photo; an upright photo fits best. Without one, phones show the first photo.',
+      },
       { name: 'intro_heading', label: 'First heading', type: 'text' },
       { name: 'intro_text', label: 'First text', type: 'longtext' },
       { name: 'intro_photo', label: 'Second photo', type: 'image' },
