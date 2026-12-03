@@ -231,14 +231,11 @@ const heroPhotoPhone =
   }
 
   @media (max-width: 52rem) {
+    /* Sized from the width of the screen: a phone browser changes its height as its bars slide away during
+       scrolling, and a photo sized from that height would grow while the page moves. */
     .hero,
     .hero-overlay {
-      --hero-height: 72svh;
-    }
-
-    /* On a phone the photo scrolls away with the name and the button. */
-    .hero {
-      position: relative;
+      --hero-height: min(125vw, 36rem);
     }
 
     .hero-text {
