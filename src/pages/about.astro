@@ -76,7 +76,12 @@ const [leadPhoto, ...otherPhotos] = about.photos;
     aspect-ratio: 1;
   }
 
+  /* On a phone all three photos are squares, one to a row. */
   @media (max-width: 44rem) {
+    .about :global(.about-lead) {
+      aspect-ratio: 1;
+    }
+
     .about-pair {
       grid-template-columns: 1fr;
     }
