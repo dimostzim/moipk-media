@@ -69,7 +69,9 @@ const items = await Promise.all(
     height: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    transition: filter 0.3s;
+    transition:
+      transform 0.5s,
+      filter 0.3s;
   }
 
   .lead :global(img) {
@@ -82,6 +84,7 @@ const items = await Promise.all(
   }
 
   a:hover :global(img) {
+    transform: scale(1.02);
     filter: brightness(0.3);
   }
 
