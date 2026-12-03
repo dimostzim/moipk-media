@@ -2,7 +2,7 @@ title: Commercial & Industrial
 description: Commercial and industrial photography capturing the character, design and functionality of professional spaces. From retail environments and entertainment venues to industrial facilities and commercial architecture, each project explores the details, atmosphere and identity of the space.
 cover: VILLAGE-1.jpg
 order: 2
-hidden: true
+hidden: false
 photos:
   - VILLAGE-1.jpg
   - VILLAGE-4.jpg
