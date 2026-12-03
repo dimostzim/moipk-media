@@ -1,7 +1,8 @@
 ---
-import { getImage, Image } from 'astro:assets';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CategoryCard from '../components/CategoryCard.astro';
+import MobileSource from '../components/MobileSource.astro';
 import { getCategories, getPage } from '../data/content.js';
 import { site } from '../data/site.js';
 import { toUrl } from '../data/urls.js';
@@ -10,15 +11,16 @@ const categories = await getCategories();
 const home = await getPage('home');
 const photography = await getPage('photography');
 const portfolioUrl = toUrl('/photography/');
-// Phones may get a photo of their own on the first screen, where an upright one fits better.
-const heroPhotoMobile =
-  home.hero_photo_mobile && (await getImage({ src: home.hero_photo_mobile, widths: [640, 960, 1280], format: 'webp', quality: 80 }));
+// Each of the three photos may have a mobile photo that phones show in its place. The second and the third
+// are then shown uncut, which needs the shape of the mobile photo.
+const MOBILE_MAX_WIDTH = '52rem';
+const toMobileShape = (photo) => photo && `--mobile-shape: ${photo.width} / ${photo.height}`;
 ---
 
 <Base headerOverPhoto>
   <section class="hero">
     <picture>
-      {heroPhotoMobile && <source media="(max-width: 52rem)" srcset={heroPhotoMobile.srcSet.attribute} sizes="100vw" />}
+      <MobileSource photo={home.hero_photo_mobile} maxWidth={MOBILE_MAX_WIDTH} sizes="100vw" />
       <Image
         src={home.hero_photo}
         width={2400}
@@ -42,7 +44,10 @@ const heroPhotoMobile =
   <section class="intro page">
     <h2 class="heading">{home.intro_heading}</h2>
     <p>{home.intro_text}</p>
-    <Image src={home.intro_photo} width={2400} widths={[800, 1400, 2400]} sizes="96vw" quality={80} alt="" loading="lazy" />
+    <picture class:list={{ 'has-mobile-photo': home.intro_photo_mobile }} style={toMobileShape(home.intro_photo_mobile)}>
+      <MobileSource photo={home.intro_photo_mobile} maxWidth={MOBILE_MAX_WIDTH} sizes="96vw" />
+      <Image src={home.intro_photo} width={2400} widths={[800, 1400, 2400]} sizes="96vw" quality={80} alt="" loading="lazy" />
+    </picture>
   </section>
 
   <section class="portfolio page">
@@ -65,16 +70,19 @@ const heroPhotoMobile =
       <h2 class="heading">{home.narrative_heading}</h2>
       <p>{home.narrative_text}</p>
     </div>
-    <Image
-      src={home.narrative_photo}
-      width={1920}
-      widths={[800, 1280, 1920]}
-      sizes="(min-width: 52rem) 52vw, 100vw"
-      quality={80}
-      alt=""
-      loading="lazy"
-      style={`object-position: ${home.narrative_photo_position}% 50%`}
-    />
+    <picture class:list={{ 'has-mobile-photo': home.narrative_photo_mobile }} style={toMobileShape(home.narrative_photo_mobile)}>
+      <MobileSource photo={home.narrative_photo_mobile} maxWidth={MOBILE_MAX_WIDTH} sizes="100vw" />
+      <Image
+        src={home.narrative_photo}
+        width={1920}
+        widths={[800, 1280, 1920]}
+        sizes="(min-width: 52rem) 52vw, 100vw"
+        quality={80}
+        alt=""
+        loading="lazy"
+        style={`object-position: ${home.narrative_photo_position}% 50%`}
+      />
+    </picture>
   </section>
 
   <section class="closing page">
@@ -160,6 +168,11 @@ const heroPhotoMobile =
     margin: clamp(1.25rem, 3vw, 2.5rem) auto clamp(2rem, 5vw, 4rem);
   }
 
+  .intro picture,
+  .narrative picture {
+    display: block;
+  }
+
   .intro :global(img) {
     width: 100%;
     max-height: 90svh;
@@ -236,6 +249,12 @@ const heroPhotoMobile =
     .hero,
     .hero-overlay {
       --hero-height: min(125vw, 36rem);
+    }
+
+    /* A mobile photo is shown uncut. */
+    .has-mobile-photo :global(img) {
+      max-height: none;
+      aspect-ratio: var(--mobile-shape);
     }
 
     .hero-text {

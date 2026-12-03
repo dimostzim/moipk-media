@@ -1,0 +1,10 @@
+---
+import { getImage } from 'astro:assets';
+
+// Inside a <picture>: the photo that screens up to `maxWidth` wide load in place of the one in its <img>.
+// Without a `photo` it adds nothing, and those screens load the <img> as well.
+const { photo, maxWidth, sizes } = Astro.props;
+const image = photo && (await getImage({ src: photo, widths: [640, 960, 1280], format: 'webp', quality: 80 }));
+---
+
+{image && <source media={`(max-width: ${maxWidth})`} srcset={image.srcSet.attribute} sizes={sizes} />}

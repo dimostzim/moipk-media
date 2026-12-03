@@ -1,12 +1,12 @@
 ---
-import { getImage, Image } from 'astro:assets';
+import { Image } from 'astro:assets';
+import MobileSource from './MobileSource.astro';
 import { toUrl } from '../data/urls.js';
 
 // `sizes` tells the browser how wide the card is on the page that uses it.
 const { category, sizes, showDescription = false } = Astro.props;
 // On phones, where the cards stand one to a row, a category may show a cover of its own, uncut.
 const mobileCover = category.cover_mobile;
-const mobileCoverImage = mobileCover && (await getImage({ src: mobileCover, widths: [480, 800, 1280], format: 'webp', quality: 76 }));
 ---
 
 <a class="card" href={toUrl(`/photography/${category.slug}/`)}>
@@ -15,7 +15,7 @@ const mobileCoverImage = mobileCover && (await getImage({ src: mobileCover, widt
     style={mobileCover && `--mobile-cover-shape: ${mobileCover.width} / ${mobileCover.height}`}
   >
     <picture>
-      {mobileCoverImage && <source media="(max-width: 36rem)" srcset={mobileCoverImage.srcSet.attribute} sizes={sizes} />}
+      <MobileSource photo={mobileCover} maxWidth="36rem" sizes={sizes} />
       <Image src={category.cover} width={1280} widths={[480, 800, 1280]} sizes={sizes} quality={76} alt="" loading="lazy" />
     </picture>
   </span>
