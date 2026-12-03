@@ -350,16 +350,23 @@ import { toUrl } from '../../data/urls.js';
     text-align: center;
   }
 
-  .editor .grid li[data-mark]::after {
-    content: attr(data-mark);
+  /* The marks of a cover photo: "Desktop cover", "Mobile cover", or both. */
+  .editor .grid .marks {
     position: absolute;
     top: 0.25rem;
     right: 0.25rem;
+    display: grid;
+    justify-items: end;
+    gap: 0.15rem;
+  }
+
+  .editor .grid .marks span {
     padding: 0.05rem 0.4rem;
     background: #2e9e4f;
     border-radius: 0.2rem;
     color: #fff;
     font-size: 0.75rem;
+    white-space: nowrap;
   }
 
   .editor .grid li.is-selected {

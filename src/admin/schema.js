@@ -8,8 +8,8 @@ export const PAGES_FOLDER = 'content/pages';
 export const CATEGORIES_FOLDER = 'content/categories';
 
 // Field types: 'text', 'longtext', 'checkbox', 'select' (with `options`), 'image' (one photo),
-// 'images' (an ordered set of photos; `max` limits it, `coverField` and `phoneCoverField` name the fields that
-// hold its cover and its cover for phones)
+// 'images' (an ordered set of photos; `max` limits it, `coverField` and `mobileCoverField` name the fields that
+// hold its desktop cover and its mobile cover)
 // and 'list' (repeated items with their own `fields`). A field is required unless it says `optional`.
 
 // The editor opens on the first page of this list.
@@ -30,8 +30,8 @@ export const PAGES = [
       { name: 'tagline', label: 'Line under the name', type: 'text' },
       { name: 'hero_photo', label: 'First photo', type: 'image', hint: 'Fills the first screen, behind the name.' },
       {
-        name: 'hero_photo_phone',
-        label: 'First photo on phones',
+        name: 'hero_photo_mobile',
+        label: 'First photo on mobile',
         type: 'image',
         optional: true,
         hint: 'Shown on phones in place of the first photo; an upright photo fits best. Without one, phones show the first photo.',
@@ -117,8 +117,8 @@ export const CATEGORY_FIELDS = [
     label: 'Photos',
     type: 'images',
     coverField: 'cover',
-    phoneCoverField: 'cover_phone',
-    hint: 'Drag a photo to move it. Click photos to select them; drag one of the selected to move them together. The cover stands for the category on the home page and the Photography page. A phone cover, if you set one, takes its place on phones and is shown uncut, so an upright photo fits.',
+    mobileCoverField: 'cover_mobile',
+    hint: 'Drag a photo to move it. Click photos to select them; drag one of the selected to move them together. The desktop cover stands for the category on the home page and the Photography page. On phones the mobile cover stands for it; when that is a different photo from the desktop cover it is shown uncut, so an upright photo fits.',
   },
   { name: 'title', label: 'Title', type: 'text' },
   { name: 'description', label: 'Description', type: 'longtext', optional: true },

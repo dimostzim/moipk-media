@@ -5,17 +5,17 @@ import { toUrl } from '../data/urls.js';
 // `sizes` tells the browser how wide the card is on the page that uses it.
 const { category, sizes, showDescription = false } = Astro.props;
 // On phones, where the cards stand one to a row, a category may show a cover of its own, uncut.
-const phoneCover = category.cover_phone;
-const phoneCoverImage = phoneCover && (await getImage({ src: phoneCover, widths: [480, 800, 1280], format: 'webp', quality: 76 }));
+const mobileCover = category.cover_mobile;
+const mobileCoverImage = mobileCover && (await getImage({ src: mobileCover, widths: [480, 800, 1280], format: 'webp', quality: 76 }));
 ---
 
 <a class="card" href={toUrl(`/photography/${category.slug}/`)}>
   <span
-    class:list={['card-photo', { 'has-phone-cover': phoneCover }]}
-    style={phoneCover && `--phone-cover-shape: ${phoneCover.width} / ${phoneCover.height}`}
+    class:list={['card-photo', { 'has-mobile-cover': mobileCover }]}
+    style={mobileCover && `--mobile-cover-shape: ${mobileCover.width} / ${mobileCover.height}`}
   >
     <picture>
-      {phoneCoverImage && <source media="(max-width: 36rem)" srcset={phoneCoverImage.srcSet.attribute} sizes={sizes} />}
+      {mobileCoverImage && <source media="(max-width: 36rem)" srcset={mobileCoverImage.srcSet.attribute} sizes={sizes} />}
       <Image src={category.cover} width={1280} widths={[480, 800, 1280]} sizes={sizes} quality={76} alt="" loading="lazy" />
     </picture>
   </span>
@@ -81,8 +81,8 @@ const phoneCoverImage = phoneCover && (await getImage({ src: phoneCover, widths:
   }
 
   @media (max-width: 36rem) {
-    .has-phone-cover :global(img) {
-      aspect-ratio: var(--phone-cover-shape);
+    .has-mobile-cover :global(img) {
+      aspect-ratio: var(--mobile-cover-shape);
     }
   }
 </style>

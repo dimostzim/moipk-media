@@ -19,7 +19,7 @@ const categories = defineCollection({
       order: z.number().optional(),
       hidden: z.boolean().default(false),
       cover: image().optional(),
-      cover_phone: image().optional(),
+      cover_mobile: image().optional(),
       photos: z.array(image()).min(1),
     }),
 });
@@ -30,7 +30,7 @@ const home = defineCollection({
     z.object({
       tagline: z.string(),
       hero_photo: image(),
-      hero_photo_phone: image().optional(),
+      hero_photo_mobile: image().optional(),
       intro_heading: z.string(),
       intro_text: z.string(),
       intro_photo: image(),

@@ -11,14 +11,14 @@ const home = await getPage('home');
 const photography = await getPage('photography');
 const portfolioUrl = toUrl('/photography/');
 // Phones may get a photo of their own on the first screen, where an upright one fits better.
-const heroPhotoPhone =
-  home.hero_photo_phone && (await getImage({ src: home.hero_photo_phone, widths: [640, 960, 1280], format: 'webp', quality: 80 }));
+const heroPhotoMobile =
+  home.hero_photo_mobile && (await getImage({ src: home.hero_photo_mobile, widths: [640, 960, 1280], format: 'webp', quality: 80 }));
 ---
 
 <Base headerOverPhoto>
   <section class="hero">
     <picture>
-      {heroPhotoPhone && <source media="(max-width: 52rem)" srcset={heroPhotoPhone.srcSet.attribute} sizes="100vw" />}
+      {heroPhotoMobile && <source media="(max-width: 52rem)" srcset={heroPhotoMobile.srcSet.attribute} sizes="100vw" />}
       <Image
         src={home.hero_photo}
         width={2400}

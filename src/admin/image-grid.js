@@ -1,5 +1,5 @@
 // An ordered set of photos shown as a grid of thumbnails: drag to reorder, select and delete,
-// upload from the computer, and, for a set that has them, choose the cover and the cover for phones.
+// upload from the computer, and, for a set that has them, choose the desktop cover and the mobile cover.
 import Sortable, { MultiDrag } from 'sortablejs';
 import { createUploadButton, el } from './dom.js';
 import { notifyRejectedFiles } from './documents.js';
@@ -15,8 +15,8 @@ export function createImageGrid({ doc, field, data, onChange, notify }) {
 
   const grid = el('ol', { className: 'grid' });
   const count = el('span', { className: 'count' });
-  const coverButton = field.coverField ? el('button', { type: 'button' }, 'Set as cover') : undefined;
-  const phoneCoverButton = field.phoneCoverField ? el('button', { type: 'button' }) : undefined;
+  const coverButton = field.coverField ? el('button', { type: 'button' }, 'Set as desktop cover') : undefined;
+  const mobileCoverButton = field.mobileCoverField ? el('button', { type: 'button' }, 'Set as mobile cover') : undefined;
   const deleteButton = el('button', { type: 'button' }, 'Delete');
   const selectAll = isLarge ? el('button', { type: 'button' }, 'Select all') : undefined;
   const deselect = isLarge ? el('button', { type: 'button' }, 'Deselect') : undefined;
@@ -30,7 +30,7 @@ export function createImageGrid({ doc, field, data, onChange, notify }) {
     selectAll,
     deselect,
     coverButton,
-    phoneCoverButton,
+    mobileCoverButton,
     deleteButton,
     zoom && el('label', { className: 'zoom' }, 'Size', zoom),
     count,
@@ -39,8 +39,8 @@ export function createImageGrid({ doc, field, data, onChange, notify }) {
   selectAll?.addEventListener('click', () => setSelection(true));
   deselect?.addEventListener('click', () => setSelection(false));
   zoom?.addEventListener('input', () => grid.style.setProperty('--tile-height', `${zoom.value}rem`));
-  coverButton?.addEventListener('click', makeSelectedPhotoCover);
-  phoneCoverButton?.addEventListener('click', togglePhoneCover);
+  coverButton?.addEventListener('click', () => makeSelectedPhotoCover(field.coverField));
+  mobileCoverButton?.addEventListener('click', () => makeSelectedPhotoCover(field.mobileCoverField));
   deleteButton.addEventListener('click', deleteSelectedPhotos);
   grid.addEventListener('dragover', (event) => {
     if (event.dataTransfer.types.includes('Files')) event.preventDefault();
@@ -77,7 +77,7 @@ export function createImageGrid({ doc, field, data, onChange, notify }) {
 
   function createTile(name) {
     const image = el('img', { src: doc.imageUrl(name), alt: name, loading: 'lazy', draggable: false });
-    const tile = el('li', { title: name }, image);
+    const tile = el('li', { title: name }, image, el('span', { className: 'marks' }));
     tile.dataset.name = name;
     // With the shape known up front, the tile has its final size before its image arrives.
     const ratio = doc.imageRatio(name);
@@ -117,17 +117,20 @@ export function createImageGrid({ doc, field, data, onChange, notify }) {
     if (files.length > room) notify(`"${field.label}" holds up to ${field.max} photos.`, true);
   }
 
-  function makeSelectedPhotoCover() {
-    data[field.coverField] = selectedTiles()[0].dataset.name;
-    onChange();
-    refresh();
+  // The desktop cover is the first photo until one is chosen.
+  function desktopCover() {
+    return data[field.coverField] ?? names()[0];
   }
 
-  // The selected photo becomes the cover for phones; pressed on the photo that already is, it ends that.
-  function togglePhoneCover() {
-    const name = selectedTiles()[0].dataset.name;
-    if (data[field.phoneCoverField] === name) delete data[field.phoneCoverField];
-    else data[field.phoneCoverField] = name;
+  // The mobile cover is the desktop cover until another photo is chosen.
+  function mobileCover() {
+    return data[field.mobileCoverField] ?? desktopCover();
+  }
+
+  function makeSelectedPhotoCover(coverField) {
+    data[coverField] = selectedTiles()[0].dataset.name;
+    // One photo for both covers is stored as having no mobile cover of its own.
+    if (data[field.mobileCoverField] === desktopCover()) delete data[field.mobileCoverField];
     onChange();
     refresh();
   }
@@ -138,7 +141,7 @@ export function createImageGrid({ doc, field, data, onChange, notify }) {
     const deleted = new Set(tiles.map((tile) => tile.dataset.name));
     data[field.name] = names().filter((name) => !deleted.has(name));
     if (deleted.has(data[field.coverField])) delete data[field.coverField];
-    if (deleted.has(data[field.phoneCoverField])) delete data[field.phoneCoverField];
+    if (deleted.has(data[field.mobileCoverField])) delete data[field.mobileCoverField];
     for (const tile of tiles) {
       // The drag library keeps its own record of selected tiles.
       Sortable.utils.deselect(tile);
@@ -150,12 +153,13 @@ export function createImageGrid({ doc, field, data, onChange, notify }) {
 
   // Brings the cover marks, the counter and the buttons in line with the list.
   function refresh() {
-    const coverName = field.coverField && (data[field.coverField] ?? names()[0]);
-    const phoneCoverName = field.phoneCoverField && data[field.phoneCoverField];
     for (const tile of grid.children) {
-      const marks = [tile.dataset.name === coverName && 'Cover', tile.dataset.name === phoneCoverName && 'Phone cover'].filter(Boolean);
-      if (marks.length) tile.dataset.mark = marks.join(' + ');
-      else delete tile.dataset.mark;
+      const name = tile.dataset.name;
+      const marks = [
+        field.coverField && name === desktopCover() && 'Desktop cover',
+        field.mobileCoverField && name === mobileCover() && 'Mobile cover',
+      ];
+      tile.querySelector('.marks').replaceChildren(...marks.filter(Boolean).map((mark) => el('span', {}, mark)));
     }
     count.textContent = `${names().length} ${names().length === 1 ? 'photo' : 'photos'}`;
     refreshButtons();
@@ -164,11 +168,7 @@ export function createImageGrid({ doc, field, data, onChange, notify }) {
   function refreshButtons() {
     const selected = selectedTiles().length;
     if (coverButton) coverButton.disabled = selected !== 1;
-    if (phoneCoverButton) {
-      const isPhoneCover = selected === 1 && selectedTiles()[0].dataset.name === data[field.phoneCoverField];
-      phoneCoverButton.disabled = selected !== 1;
-      phoneCoverButton.textContent = isPhoneCover ? 'Remove phone cover' : 'Set as phone cover';
-    }
+    if (mobileCoverButton) mobileCoverButton.disabled = selected !== 1;
     deleteButton.disabled = selected === 0;
     deleteButton.textContent = selected > 1 ? `Delete ${selected} photos` : 'Delete';
   }
