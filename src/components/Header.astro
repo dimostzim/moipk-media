@@ -58,6 +58,7 @@ const isCurrent = (path) => {
   .site-header {
     position: relative;
     z-index: 50;
+    --menu-text-size: 1.3125rem;
     display: flex;
     align-items: center;
     gap: clamp(1rem, 3vw, 2.5rem);
@@ -77,10 +78,16 @@ const isCurrent = (path) => {
     background: color-mix(in srgb, var(--band-gray) 78%, transparent);
   }
 
-  /* The logo is as tall as the bar that holds the menu. */
+  .brand {
+    display: flex;
+    font-size: var(--menu-text-size);
+  }
+
+  /* The logo is as tall as the capital letters of the menu; 0.72em is their height where `cap` is unknown. */
   .brand img {
     width: auto;
-    height: var(--menu-bar-height);
+    height: 0.72em;
+    height: 1cap;
   }
 
   .menu-bar {
@@ -105,7 +112,7 @@ const isCurrent = (path) => {
   }
 
   .site-nav a {
-    font-size: 1.3125rem;
+    font-size: var(--menu-text-size);
     letter-spacing: 0.01em;
     text-decoration: none;
     text-transform: uppercase;
@@ -160,6 +167,11 @@ const isCurrent = (path) => {
   @media (max-width: 52rem) {
     .menu-button {
       display: block;
+    }
+
+    /* With the menu folded away there are no letters beside the logo to match. */
+    .brand img {
+      height: var(--menu-bar-height);
     }
 
     .menu-bar,

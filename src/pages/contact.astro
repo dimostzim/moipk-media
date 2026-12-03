@@ -40,6 +40,7 @@ const contact = await getPage('contact');
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(1.5rem, 3vw, 3rem);
     padding-block: clamp(1.25rem, 2.4vw, 2.25rem);
+    padding-right: 3.5vw;
     background: var(--band-dark);
     color: var(--on-dark);
   }
@@ -92,6 +93,7 @@ const contact = await getPage('contact');
   @media (max-width: 52rem) {
     .contact {
       grid-template-columns: 1fr;
+      padding-right: 0;
       padding-bottom: 0;
     }
 
