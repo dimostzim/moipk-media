@@ -69,9 +69,7 @@ const items = await Promise.all(
     height: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    transition:
-      transform 0.5s,
-      filter 0.3s;
+    transition: filter 0.3s;
   }
 
   .lead :global(img) {
@@ -84,8 +82,7 @@ const items = await Promise.all(
   }
 
   a:hover :global(img) {
-    transform: scale(1.02);
-    filter: brightness(0.5);
+    filter: brightness(0.3);
   }
 
   /* The screen behind an opened photo and the buttons on it take the colours of the page. */
