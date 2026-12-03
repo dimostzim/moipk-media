@@ -19,7 +19,7 @@ export const PAGES = [
     hasCategories: true,
     fields: [
       { name: 'heading', label: 'Heading', type: 'text' },
-      { name: 'text', label: 'Text', type: 'longtext', hint: 'Also shown above the categories on the home page.' },
+      { name: 'text', label: 'Text', type: 'longtext', hint: 'Also shown above the categories on the home page. Press Enter to start a new line.' },
     ],
   },
   {
