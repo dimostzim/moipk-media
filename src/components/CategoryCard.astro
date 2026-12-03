@@ -7,7 +7,9 @@ const { category, sizes, showDescription = false } = Astro.props;
 ---
 
 <a class="card" href={toUrl(`/photography/${category.slug}/`)}>
-  <Image src={category.cover} width={1280} widths={[480, 800, 1280]} sizes={sizes} quality={76} alt="" loading="lazy" />
+  <span class="card-photo">
+    <Image src={category.cover} width={1280} widths={[480, 800, 1280]} sizes={sizes} quality={76} alt="" loading="lazy" />
+  </span>
   <span class="card-label">
     <h3>{category.title}</h3>
     <span class="card-number">{category.number}</span>
@@ -21,14 +23,23 @@ const { category, sizes, showDescription = false } = Astro.props;
     text-decoration: none;
   }
 
+  /* The cover grows inside its frame while the pointer is on the card. */
+  .card-photo {
+    display: block;
+    overflow: hidden;
+  }
+
   .card :global(img) {
     width: 100%;
     aspect-ratio: 3 / 2;
     object-fit: cover;
-    transition: filter 0.3s;
+    transition:
+      transform 0.5s,
+      filter 0.3s;
   }
 
   .card:hover :global(img) {
+    transform: scale(1.1);
     filter: brightness(1.06);
   }
 
