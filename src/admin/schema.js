@@ -1,6 +1,6 @@
 // What the editor at /admin edits: the repository it writes to and the fields of every file in content/.
 // src/content.config.ts declares the same fields for the website and must stay in step with this file.
-import { CONTACT_ICON_PATHS } from '../data/contact-icons.js';
+import { CONTACT_ICONS } from '../data/contact-icons.js';
 import { isVideoLink } from '../data/films.js';
 
 export const REPOSITORY = { repo: 'dimostzim/moipk-media', branch: 'main' };
@@ -94,7 +94,7 @@ export const PAGES = [
         itemLabel: 'link',
         fields: [
           { name: 'label', label: 'Label', type: 'text' },
-          { name: 'icon', label: 'Icon', type: 'select', options: Object.keys(CONTACT_ICON_PATHS) },
+          { name: 'icon', label: 'Icon', type: 'select', options: Object.keys(CONTACT_ICONS) },
           { name: 'link', label: 'Link', type: 'text', hint: 'A web address, or "mailto:" followed by an email address.' },
         ],
       },

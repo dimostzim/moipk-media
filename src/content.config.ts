@@ -2,7 +2,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { CONTACT_ICON_PATHS } from './data/contact-icons.js';
+import { CONTACT_ICONS } from './data/contact-icons.js';
 
 // Every entry is a folder holding index.yml and its images; the folder name is the entry id.
 const bundles = (base: string, pattern: string) =>
@@ -68,7 +68,7 @@ const contact = defineCollection({
       heading: z.string(),
       text: z.string(),
       photo: image().optional(),
-      links: z.array(z.object({ label: z.string(), icon: z.enum(Object.keys(CONTACT_ICON_PATHS) as [string, ...string[]]), link: z.string() })),
+      links: z.array(z.object({ label: z.string(), icon: z.enum(Object.keys(CONTACT_ICONS) as [string, ...string[]]), link: z.string() })),
     }),
 });
 

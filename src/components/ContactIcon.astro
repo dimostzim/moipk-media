@@ -1,14 +1,14 @@
 ---
-import { CONTACT_ICON_PATHS } from '../data/contact-icons.js';
+import { CONTACT_ICONS } from '../data/contact-icons.js';
 
 const { name } = Astro.props;
-const path = CONTACT_ICON_PATHS[name];
-if (!path) throw new Error(`Unknown contact icon "${name}". Known icons: ${Object.keys(CONTACT_ICON_PATHS).join(', ')}`);
+const icon = CONTACT_ICONS[name];
+if (!icon) throw new Error(`Unknown contact icon "${name}". Known icons: ${Object.keys(CONTACT_ICONS).join(', ')}`);
 ---
 
 <svg viewBox="0 0 24 24" aria-hidden="true">
   <circle cx="12" cy="12" r="12"></circle>
-  <path d={path}></path>
+  <path class:list={{ filled: icon.filled }} d={icon.path}></path>
 </svg>
 
 <style>
@@ -28,5 +28,10 @@ if (!path) throw new Error(`Unknown contact icon "${name}". Known icons: ${Objec
     stroke-width: 1.3;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+
+  .filled {
+    fill: #1a1a1a;
+    stroke: none;
   }
 </style>
