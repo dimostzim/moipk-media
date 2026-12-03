@@ -1,49 +1,38 @@
-title: "Commercial & Industrial"
-description: "Commercial and industrial photography capturing the character, design and functionality of professional spaces. From retail environments and entertainment venues to industrial facilities and commercial architecture, each project explores the details, atmosphere and identity of the space."
-cover: "VILLAGE-1.jpg"
+title: Commercial & Industrial
+description: Commercial and industrial photography capturing the character, design and functionality of professional spaces. From retail environments and entertainment venues to industrial facilities and commercial architecture, each project explores the details, atmosphere and identity of the space.
+cover: VILLAGE-1.jpg
 order: 2
-hidden: false
+hidden: true
 photos:
-  - "EUROBANK-1.jpg"
-  - "EUROBANK-2.jpg"
-  - "EUROBANK-3.jpg"
-  - "EUROBANK-4.jpg"
-  - "EUROBANK-5.jpg"
-  - "EUROBANK-6.jpg"
-  - "EUROBANK-7.jpg"
-  - "EUROBANK-8.jpg"
-  - "EUROBANK-9.jpg"
-  - "FARMAKEIO_BOLIAKIS-1.jpg"
-  - "FARMAKEIO_BOLIAKIS-2.jpg"
-  - "FARMAKEIO_BOLIAKIS-3.jpg"
-  - "FARMAKEIO_BOLIAKIS-4.jpg"
-  - "FARMAKEIO_BOLIAKIS-5.jpg"
-  - "FARMAKEIO_BOLIAKIS-6.jpg"
-  - "FARMAKEIO_BOLIAKIS-7.jpg"
-  - "HOME_DETAILS-1.jpg"
-  - "HOME_DETAILS-2.jpg"
-  - "HOME_DETAILS-3.jpg"
-  - "HOME_DETAILS-4.jpg"
-  - "HOME_DETAILS-5.jpg"
-  - "MOI_0279.jpg"
-  - "MOI_0326.jpg"
-  - "MOI_0347.jpg"
-  - "MOI_0354.jpg"
-  - "MOI_0363.jpg"
-  - "SIDERIS_CONSTRUCTION-2.jpg"
-  - "SIDERIS_CONSTRUCTION-3.jpg"
-  - "SIDERIS_CONSTRUCTION-6.jpg"
-  - "SIDERIS_CONSTRUCTION-7.jpg"
-  - "SIDERIS_CONSTRUCTION-10.jpg"
-  - "VILLAGE-1.jpg"
-  - "VILLAGE-2.jpg"
-  - "VILLAGE-3.jpg"
-  - "VILLAGE-4.jpg"
-  - "VILLAGE-5.jpg"
-  - "VILLAGE-6.jpg"
-  - "X-COLLECTION-1.jpg"
-  - "X-COLLECTION-2.jpg"
-  - "X-COLLECTION-3.jpg"
-  - "X-COLLECTION-4.jpg"
-  - "X-COLLECTION-5.jpg"
-  - "X-COLLECTION-6.jpg"
+  - VILLAGE-1.jpg
+  - VILLAGE-4.jpg
+  - VILLAGE-2.jpg
+  - VILLAGE-6.jpg
+  - VILLAGE-5.jpg
+  - FARMAKEIO_BOLIAKIS-1.jpg
+  - FARMAKEIO_BOLIAKIS-2.jpg
+  - FARMAKEIO_BOLIAKIS-3.jpg
+  - FARMAKEIO_BOLIAKIS-4.jpg
+  - FARMAKEIO_BOLIAKIS-7.jpg
+  - FARMAKEIO_BOLIAKIS-5.jpg
+  - FARMAKEIO_BOLIAKIS-6.jpg
+  - X-COLLECTION-1.jpg
+  - MOI_0279.jpg
+  - MOI_0354.jpg
+  - MOI_0347.jpg
+  - MOI_0326.jpg
+  - EUROBANK-1.jpg
+  - EUROBANK-7.jpg
+  - EUROBANK-9.jpg
+  - EUROBANK-8.jpg
+  - EUROBANK-3.jpg
+  - EUROBANK-4.jpg
+  - EUROBANK-6.jpg
+  - SIDERIS_CONSTRUCTION-6.jpg
+  - SIDERIS_CONSTRUCTION-7.jpg
+  - SIDERIS_CONSTRUCTION-10.jpg
+  - HOME_DETAILS-3.jpg
+  - HOME_DETAILS-1.jpg
+  - HOME_DETAILS-2.jpg
+  - HOME_DETAILS-5.jpg
+  - HOME_DETAILS-4.jpg
