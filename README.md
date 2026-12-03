@@ -43,7 +43,7 @@ The editor at `http://localhost:4321/admin/` works locally too, but it always re
 
 ## Change the logo
 
-Replace `src/assets/logo/emblem-source.svg` and run `npm run logo`. The script writes the images the site uses: `mark.png` in the same folder (the logo in the header) and the browser icons in `public/`.
+Replace `src/assets/logo/emblem-source.svg` and run `npm run logo`. The script writes the images the site uses: `mark.png` in the same folder (the logo in the header), and in `public/` the browser icons and `share-image.png`, which apps show beside a shared link to the site.
 
 ## Addresses of the previous Wix site
 
