@@ -1,5 +1,5 @@
 // An ordered set of photos shown as a grid of thumbnails: drag to reorder, select and delete,
-// upload from the computer, and, for a set that has one, choose the cover.
+// upload from the computer, and, for a set that has them, choose the cover and the cover for phones.
 import Sortable, { MultiDrag } from 'sortablejs';
 import { createUploadButton, el } from './dom.js';
 import { notifyRejectedFiles } from './documents.js';
@@ -16,6 +16,7 @@ export function createImageGrid({ doc, field, data, onChange, notify }) {
   const grid = el('ol', { className: 'grid' });
   const count = el('span', { className: 'count' });
   const coverButton = field.coverField ? el('button', { type: 'button' }, 'Set as cover') : undefined;
+  const phoneCoverButton = field.phoneCoverField ? el('button', { type: 'button' }) : undefined;
   const deleteButton = el('button', { type: 'button' }, 'Delete');
   const selectAll = isLarge ? el('button', { type: 'button' }, 'Select all') : undefined;
   const deselect = isLarge ? el('button', { type: 'button' }, 'Deselect') : undefined;
@@ -29,6 +30,7 @@ export function createImageGrid({ doc, field, data, onChange, notify }) {
     selectAll,
     deselect,
     coverButton,
+    phoneCoverButton,
     deleteButton,
     zoom && el('label', { className: 'zoom' }, 'Size', zoom),
     count,
@@ -38,6 +40,7 @@ export function createImageGrid({ doc, field, data, onChange, notify }) {
   deselect?.addEventListener('click', () => setSelection(false));
   zoom?.addEventListener('input', () => grid.style.setProperty('--tile-height', `${zoom.value}rem`));
   coverButton?.addEventListener('click', makeSelectedPhotoCover);
+  phoneCoverButton?.addEventListener('click', togglePhoneCover);
   deleteButton.addEventListener('click', deleteSelectedPhotos);
   grid.addEventListener('dragover', (event) => {
     if (event.dataTransfer.types.includes('Files')) event.preventDefault();
@@ -120,12 +123,22 @@ export function createImageGrid({ doc, field, data, onChange, notify }) {
     refresh();
   }
 
+  // The selected photo becomes the cover for phones; pressed on the photo that already is, it ends that.
+  function togglePhoneCover() {
+    const name = selectedTiles()[0].dataset.name;
+    if (data[field.phoneCoverField] === name) delete data[field.phoneCoverField];
+    else data[field.phoneCoverField] = name;
+    onChange();
+    refresh();
+  }
+
   function deleteSelectedPhotos() {
     const tiles = selectedTiles();
     if (!confirm(`Delete ${tiles.length} ${tiles.length === 1 ? 'photo' : 'photos'}?`)) return;
     const deleted = new Set(tiles.map((tile) => tile.dataset.name));
     data[field.name] = names().filter((name) => !deleted.has(name));
     if (deleted.has(data[field.coverField])) delete data[field.coverField];
+    if (deleted.has(data[field.phoneCoverField])) delete data[field.phoneCoverField];
     for (const tile of tiles) {
       // The drag library keeps its own record of selected tiles.
       Sortable.utils.deselect(tile);
@@ -135,10 +148,15 @@ export function createImageGrid({ doc, field, data, onChange, notify }) {
     refresh();
   }
 
-  // Brings the cover mark, the counter and the buttons in line with the list.
+  // Brings the cover marks, the counter and the buttons in line with the list.
   function refresh() {
     const coverName = field.coverField && (data[field.coverField] ?? names()[0]);
-    for (const tile of grid.children) tile.classList.toggle('is-cover', tile.dataset.name === coverName);
+    const phoneCoverName = field.phoneCoverField && data[field.phoneCoverField];
+    for (const tile of grid.children) {
+      const marks = [tile.dataset.name === coverName && 'Cover', tile.dataset.name === phoneCoverName && 'Phone cover'].filter(Boolean);
+      if (marks.length) tile.dataset.mark = marks.join(' + ');
+      else delete tile.dataset.mark;
+    }
     count.textContent = `${names().length} ${names().length === 1 ? 'photo' : 'photos'}`;
     refreshButtons();
   }
@@ -146,6 +164,11 @@ export function createImageGrid({ doc, field, data, onChange, notify }) {
   function refreshButtons() {
     const selected = selectedTiles().length;
     if (coverButton) coverButton.disabled = selected !== 1;
+    if (phoneCoverButton) {
+      const isPhoneCover = selected === 1 && selectedTiles()[0].dataset.name === data[field.phoneCoverField];
+      phoneCoverButton.disabled = selected !== 1;
+      phoneCoverButton.textContent = isPhoneCover ? 'Remove phone cover' : 'Set as phone cover';
+    }
     deleteButton.disabled = selected === 0;
     deleteButton.textContent = selected > 1 ? `Delete ${selected} photos` : 'Delete';
   }

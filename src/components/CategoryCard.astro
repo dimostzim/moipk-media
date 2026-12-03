@@ -1,14 +1,23 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import { toUrl } from '../data/urls.js';
 
 // `sizes` tells the browser how wide the card is on the page that uses it.
 const { category, sizes, showDescription = false } = Astro.props;
+// On phones, where the cards stand one to a row, a category may show a cover of its own, uncut.
+const phoneCover = category.cover_phone;
+const phoneCoverImage = phoneCover && (await getImage({ src: phoneCover, widths: [480, 800, 1280], format: 'webp', quality: 76 }));
 ---
 
 <a class="card" href={toUrl(`/photography/${category.slug}/`)}>
-  <span class="card-photo">
-    <Image src={category.cover} width={1280} widths={[480, 800, 1280]} sizes={sizes} quality={76} alt="" loading="lazy" />
+  <span
+    class:list={['card-photo', { 'has-phone-cover': phoneCover }]}
+    style={phoneCover && `--phone-cover-shape: ${phoneCover.width} / ${phoneCover.height}`}
+  >
+    <picture>
+      {phoneCoverImage && <source media="(max-width: 36rem)" srcset={phoneCoverImage.srcSet.attribute} sizes={sizes} />}
+      <Image src={category.cover} width={1280} widths={[480, 800, 1280]} sizes={sizes} quality={76} alt="" loading="lazy" />
+    </picture>
   </span>
   <span class="card-label">
     <h3>{category.title}</h3>
@@ -69,5 +78,11 @@ const { category, sizes, showDescription = false } = Astro.props;
     max-width: 26rem;
     margin-top: 1.25rem;
     font-size: 1rem;
+  }
+
+  @media (max-width: 36rem) {
+    .has-phone-cover :global(img) {
+      aspect-ratio: var(--phone-cover-shape);
+    }
   }
 </style>

@@ -19,6 +19,7 @@ const categories = defineCollection({
       order: z.number().optional(),
       hidden: z.boolean().default(false),
       cover: image().optional(),
+      cover_phone: image().optional(),
       photos: z.array(image()).min(1),
     }),
 });

@@ -12,7 +12,7 @@ It writes the files in `content/`:
 
 | File | Holds |
 | --- | --- |
-| `content/categories/<category>/index.yml` | Title, description, cover photo and the ordered photo list of one category; the photos sit in the same folder |
+| `content/categories/<category>/index.yml` | Title, description, cover photo, optional cover photo for phones and the ordered photo list of one category; the photos sit in the same folder |
 | `content/pages/home/index.yml` | The line under the name, the three photos, the optional first photo for phones, the headings and texts of the home page |
 | `content/pages/photography/index.yml` | The heading and text above the categories |
 | `content/pages/videography/index.yml` | The videos: link, title, still image |

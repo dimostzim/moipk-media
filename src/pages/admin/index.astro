@@ -350,8 +350,8 @@ import { toUrl } from '../../data/urls.js';
     text-align: center;
   }
 
-  .editor .grid li.is-cover::after {
-    content: 'Cover';
+  .editor .grid li[data-mark]::after {
+    content: attr(data-mark);
     position: absolute;
     top: 0.25rem;
     right: 0.25rem;

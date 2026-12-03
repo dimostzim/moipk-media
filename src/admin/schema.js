@@ -8,7 +8,8 @@ export const PAGES_FOLDER = 'content/pages';
 export const CATEGORIES_FOLDER = 'content/categories';
 
 // Field types: 'text', 'longtext', 'checkbox', 'select' (with `options`), 'image' (one photo),
-// 'images' (an ordered set of photos; `max` limits it, `coverField` names the field that holds its cover)
+// 'images' (an ordered set of photos; `max` limits it, `coverField` and `phoneCoverField` name the fields that
+// hold its cover and its cover for phones)
 // and 'list' (repeated items with their own `fields`). A field is required unless it says `optional`.
 
 // The editor opens on the first page of this list.
@@ -116,7 +117,8 @@ export const CATEGORY_FIELDS = [
     label: 'Photos',
     type: 'images',
     coverField: 'cover',
-    hint: 'Drag a photo to move it. Click photos to select them; drag one of the selected to move them together. The cover stands for the category on the home page and the Photography page.',
+    phoneCoverField: 'cover_phone',
+    hint: 'Drag a photo to move it. Click photos to select them; drag one of the selected to move them together. The cover stands for the category on the home page and the Photography page. A phone cover, if you set one, takes its place on phones and is shown uncut, so an upright photo fits.',
   },
   { name: 'title', label: 'Title', type: 'text' },
   { name: 'description', label: 'Description', type: 'longtext', optional: true },
