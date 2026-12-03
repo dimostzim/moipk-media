@@ -1,14 +1,14 @@
 ---
 import '../styles/global.css';
 import Header from '../components/Header.astro';
-import { site } from '../data/site.js';
+import { shareImage, site } from '../data/site.js';
 import { toUrl } from '../data/urls.js';
 
 // `headerOverPhoto`: the page opens with a full-width photo that runs behind the header.
 const { title, description = site.description, headerOverPhoto = false } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | Photography, film and visual storytelling`;
 // Apps that show a preview of a shared link need the full address of its image.
-const shareImage = new URL(toUrl('/share-image.png'), Astro.url).href;
+const shareImageUrl = new URL(toUrl(shareImage.path), Astro.url).href;
 ---
 
 <!doctype html>
@@ -21,10 +21,10 @@ const shareImage = new URL(toUrl('/share-image.png'), Astro.url).href;
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content={shareImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="1200" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={shareImageUrl} />
+    <meta property="og:image:width" content={shareImage.width} />
+    <meta property="og:image:height" content={shareImage.height} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://api.fontshare.com" />
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
     <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=melodrama@400&display=swap" />

@@ -3,6 +3,7 @@
 // Run with `npm run logo` after the logo changes.
 import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
+import { shareImage } from '../src/data/site.js';
 
 const SOURCE = new URL('../src/assets/logo/emblem-source.svg', import.meta.url);
 // Width in pixels of each image. The mark is three times its size on screen, for sharp display on phones.
@@ -12,19 +13,21 @@ const IMAGES = {
   '../public/apple-touch-icon.png': 180,
 };
 
-// The image for shared links: the logo with a margin on the light page colour, because apps fill the
-// see-through corners of the round logo with a colour of their own, often black.
-const SHARE_IMAGE = { path: '../public/share-image.png', size: 1200, margin: 60, background: '#f9f8f6' };
+// The image for shared links: the logo in the middle of the light page colour, with this margin above and
+// below. Apps cut a share image that is not wide, and fill see-through parts with a colour of their own.
+const SHARE_IMAGE_MARGIN = 40;
+const SHARE_IMAGE_BACKGROUND = '#f9f8f6';
 
 const source = await readFile(SOURCE);
 for (const [path, size] of Object.entries(IMAGES)) {
   await sharp(source).resize(size).png().toFile(new URL(path, import.meta.url).pathname);
 }
 
-const { path, size, margin, background } = SHARE_IMAGE;
+const logoSize = shareImage.height - 2 * SHARE_IMAGE_MARGIN;
+const sideMargin = (shareImage.width - logoSize) / 2;
 await sharp(source)
-  .resize(size - 2 * margin)
-  .extend({ top: margin, bottom: margin, left: margin, right: margin, background })
-  .flatten({ background })
+  .resize(logoSize)
+  .extend({ top: SHARE_IMAGE_MARGIN, bottom: SHARE_IMAGE_MARGIN, left: sideMargin, right: sideMargin, background: SHARE_IMAGE_BACKGROUND })
+  .flatten({ background: SHARE_IMAGE_BACKGROUND })
   .png()
-  .toFile(new URL(path, import.meta.url).pathname);
+  .toFile(new URL(`../public${shareImage.path}`, import.meta.url).pathname);
